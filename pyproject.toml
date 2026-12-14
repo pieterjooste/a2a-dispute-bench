@@ -1,0 +1,32 @@
+[project]
+name = "a2a-dispute-bench"
+version = "0.1.0"
+description = "Neutral open benchmark suite, preference-mapping specification, and exact on-grid scorer for A2A dispute mediation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "agent-mediate==0.3.0",
+    "jsonschema>=4.23.0",
+    "numpy>=1.26.0",
+    "scipy>=1.14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

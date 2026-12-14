@@ -1,0 +1,44 @@
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 ChildHealthForAll (Pty) Ltd trading as Agent Mediate
+(Registration No. 2023/878825/07, Republic of South Africa).
+All rights reserved.
+
+1. Proprietary Platform Components (`UNLICENSED`)
+   Except strictly for the open-source paths listed in Section 2 below, all
+   source code, database schemas, service implementations, operator consoles,
+   deployment infrastructure, operational scripts, benchmarks, and internal
+   documentation in this repository — including without limitation `apps/api/`,
+   `apps/console/`, `packages/bench/`, `scripts/`, `Dockerfile`,
+   `cloudbuild.yaml`, and internal `docs/` — are confidential and proprietary to
+   ChildHealthForAll (Pty) Ltd.
+
+   No permission or license (express, implied, or by estoppel) is granted to
+   copy, modify, merge, publish, distribute, host, sublicense, sell, or create
+   derivative works of any proprietary component without the prior written
+   agreement of ChildHealthForAll (Pty) Ltd. Access to this repository by any
+   employee, contractor, auditor, advisor, or collaborator does not transfer any
+   intellectual property rights or grant any license beyond the strict scope of
+   their written engagement with ChildHealthForAll (Pty) Ltd.
+
+2. Open-Source Client, Protocol & Mechanism Subdirectories (`Apache-2.0`)
+   The following client SDK, wire protocol, MCP server, deterministic mechanism,
+   example, and public specification paths are published to the public repository
+   (`https://github.com/pieterjooste/agent-mediate`) under the Apache License,
+   Version 2.0 (see `packages/core/LICENSE`):
+     - `packages/core/`
+     - `packages/protocol/`
+     - `packages/sdk/`
+     - `packages/mcp/`
+     - `packages/python/`
+     - `skills/agent-mediate/`
+     - `examples/`
+     - `testdata/conformance-vectors.json`
+     - `docs/mechanism.md`
+     - `docs/erc-8004-registration.json`
+
+3. Trademarks
+   "Agent-Mediate", "Agent Mediate", `ai-agents-mediation.com`, and associated
+   marks are trademarks or service marks of ChildHealthForAll (Pty) Ltd. Neither
+   this notice nor the Apache License 2.0 grants any right to use those marks
+   except as permitted under Section 6 of the Apache License 2.0.

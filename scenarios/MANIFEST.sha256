@@ -1,0 +1,7 @@
+# Frozen pre-registered scenario & corpus SHA-256 manifest (prereg-v1)
+4f2c4560a0070906ed018c3f0766e35f8f8f31b36274ebf35b608621915744ab  data/casino.json
+52e92cebb873a542d2174ee6843519f3a7329699c3884029b5797d6c1022f2ef  scenarios/s_anl.jsonl
+8a2bfa6831e2ce6be82dc2cace301ca3d068593c7867619a42e042daa14815ae  scenarios/s_casino.jsonl
+b3857d0914bed26d6342ee4b9fa23ff0f708191632aacc9d536e39bc2ccd6215  scenarios/s_h3_robustness.jsonl
+c58636a1f7c9e64ce2a13ed5d101078b2eaf0b014f0856e61411475015d838cd  scenarios/s_h3_twins.jsonl
+e0876807b341794294cd45ebbb34475850754e233938b649952204b986e4a797  scenarios/s_syn.jsonl

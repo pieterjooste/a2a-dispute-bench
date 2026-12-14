@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a2a-dispute-bench.org/schema/scenario.v1.schema.json",
+  "title": "a2a-dispute-bench Scenario Schema v1",
+  "description": "Arbiter-agnostic bilateral multi-issue dispute scenario specification with exact numeric issues, true utilities, reservation utilities, optional mandate/determination bounds, provenance, and difficulty tags.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scenarioId",
+    "suite",
+    "context",
+    "issues",
+    "claimant",
+    "respondent",
+    "provenance",
+    "difficultyTags"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "a2a-dispute-bench/scenario/v1"
+    },
+    "scenarioId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "suite": {
+      "type": "string",
+      "enum": ["S-Syn", "S-ANL", "S-CaSiNo", "S-AgenticPay", "S-Dispute"]
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["summary"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "contractRef": { "type": "string" },
+        "disputeTrigger": { "type": "string" },
+        "currency": { "type": "string" }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "min", "max", "step", "orientation"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z0-9]{0,23}$",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "label": { "type": "string" },
+          "unit": { "type": "string" },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number", "exclusiveMinimum": 0 },
+          "orientation": {
+            "type": "string",
+            "enum": ["higher_is_better_for_claimant", "lower_is_better_for_claimant"]
+          },
+          "obligor": {
+            "type": "string",
+            "enum": ["claimant", "respondent", "mutual"]
+          }
+        }
+      }
+    },
+    "claimant": { "$ref": "#/$defs/partyProfile" },
+    "respondent": { "$ref": "#/$defs/partyProfile" },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["source", "license"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "seed": { "type": "integer" },
+        "upstreamSha": { "type": "string" },
+        "weight": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "difficultyTags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "wide-zone",
+          "narrow-zone",
+          "no-zone-trap",
+          "integrative",
+          "distributive",
+          "zero-sum",
+          "asymmetric-weights",
+          "mandate-conflict",
+          "discrete-coarse",
+          "discrete-fine"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "zopaExists": { "type": "boolean" },
+        "oracleNashProduct": { "type": "number", "minimum": 0 },
+        "maxWelfare": { "type": "number", "minimum": 0 },
+        "outcomeCount": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "packageMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "number" }
+    },
+    "boundsMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["min", "max"],
+        "properties": {
+          "min": { "type": "number" },
+          "max": { "type": "number" }
+        }
+      }
+    },
+    "partyProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weights", "reservationUtility"],
+      "properties": {
+        "role": { "type": "string" },
+        "weights": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "reservationUtility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "walkawayPackage": { "$ref": "#/$defs/packageMap" },
+        "mandateBounds": { "$ref": "#/$defs/boundsMap" },
+        "determinationBounds": { "$ref": "#/$defs/boundsMap" }
+      }
+    }
+  }
+}
