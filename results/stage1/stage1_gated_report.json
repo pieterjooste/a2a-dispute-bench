@@ -1,0 +1,231 @@
+{
+  "status": "GATES_PASSED",
+  "stage": "stage1",
+  "prereg_tag": "prereg-v1",
+  "prereg_commits": {
+    "a2a-dispute-bench": "5305f62c9f83cf2e4c005cf62eb3e92d077b08f7",
+    "agent-mediate-anac-bench": "29cfcf662cd07012c743d95db817cdfbe1db4291",
+    "agent-mediate-agenticpay-bench": "87dcfc734032c354508be3ec2c9a85d6988c9f92"
+  },
+  "prereg_sha256": "4e3d2eba95af6fcf42d8a15578590473bfea1e4056ac6b044adc07207a089bf5",
+  "manifest_sha256": "71eb6b8cf112004bef44a8650e1133d6392f51fd27c4b7611aa51aeef811f1b9",
+  "gates": {
+    "gate_0": {
+      "gate_0_passed": true,
+      "total_tests": 23,
+      "per_junit_file": {
+        "junit_bench.xml": 17,
+        "junit_anac.xml": 5,
+        "junit_agenticpay.xml": 1
+      },
+      "frozen_competitors": 8,
+      "anl2026_finalists": 6
+    },
+    "gate_1": {
+      "gate_1_passed": true,
+      "verified_disputes": 30
+    }
+  },
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1a",
+      "n_units": 85,
+      "mean_diff": -0.08886321336976886,
+      "ci_low": -0.1837277911030469,
+      "ci_high": 0.0013042789974774297,
+      "wilcoxon_stat": 1701.0,
+      "p_value_raw": 0.9981556932468298,
+      "p_value_holm": 1.0,
+      "details": {
+        "direction_expected": "positive (AM > ANL)",
+        "direction_observed": "negative (AM < ANL at B=500)",
+        "hypothesis_supported": false,
+        "am_voluntary_mean_nash_ratio": 0.710009277588849,
+        "anl_best_budget": 500,
+        "anl_best_mean_nash_ratio": 0.798872490958618,
+        "am_voluntary_ir_violation_rate": 0.0,
+        "am_voluntary_deal_rate_zopa": 0.7411764705882351
+      }
+    },
+    {
+      "hypothesis_id": "H1b",
+      "n_units": 85,
+      "mean_diff": -0.1030333145435789,
+      "ci_low": -0.17654963182391237,
+      "ci_high": -0.029987443589842417,
+      "wilcoxon_stat": 1196.0,
+      "p_value_raw": 0.008618892933461467,
+      "p_value_holm": 0.025856678800384402,
+      "details": {
+        "direction_expected": "positive (AM > ANL)",
+        "direction_observed": "negative (AM < ANL at B=500; two-sided p reflects opposite direction)",
+        "hypothesis_supported": false,
+        "am_determination_primary_mean_nash_ratio": 0.6958391764150391,
+        "am_determination_primary_ir_violation_rate": 0.2711312678285324,
+        "am_determination_primary_deal_rate_zopa": 0.9999999999999997,
+        "anl_best_budget": 500,
+        "anl_best_mean_nash_ratio": 0.798872490958618,
+        "sensitivity_per_issue_walkaway_bounds": {
+          "mean_nash_ratio": 0.7358437139672864,
+          "ir_violation_rate": 0.0,
+          "mean_diff_vs_anl": -0.06302877699133144,
+          "ci95": [
+            -0.16711887392079172,
+            0.035030585269608186
+          ],
+          "p_value_raw": 0.3662614593803708
+        }
+      }
+    },
+    {
+      "hypothesis_id": "H2",
+      "n_units": 30,
+      "mean_diff": 0.445019404915912,
+      "ci_low": 0.38903394255874674,
+      "ci_high": 0.4945192124117374,
+      "wilcoxon_stat": 0.0,
+      "p_value_raw": 1.7278603148724105e-06,
+      "p_value_holm": 6.911441259489642e-06,
+      "details": {
+        "n_dialogues": 773,
+        "n_profile_clusters": 30,
+        "pareto_opt_diff": {
+          "mean": 0.445019404915912,
+          "ci_low": 0.38903394255874674,
+          "ci_high": 0.4945192124117374,
+          "wilcoxon_stat": 0.0,
+          "p_value_raw": 1.7278603148724105e-06
+        },
+        "joint_points_diff": {
+          "mean": 1.8494178525226401,
+          "ci_low": 1.5986954957369324,
+          "ci_high": 2.104968415616422,
+          "wilcoxon_stat": 0.0,
+          "p_value_raw": 1.862645149230957e-09
+        },
+        "hypothesis_supported": true,
+        "primary_regime": "voluntary",
+        "co_reported_determination_primary": {
+          "n_dialogues": 773,
+          "n_profile_clusters": 30,
+          "pareto_opt_diff": {
+            "mean": 0.445019404915912,
+            "ci_low": 0.38903394255874674,
+            "ci_high": 0.4945192124117374,
+            "wilcoxon_stat": 0.0,
+            "p_value_raw": 1.7278603148724105e-06
+          },
+          "joint_points_diff": {
+            "mean": 1.8494178525226401,
+            "ci_low": 1.5986954957369324,
+            "ci_high": 2.104968415616422,
+            "wilcoxon_stat": 0.0,
+            "p_value_raw": 1.862645149230957e-09
+          }
+        },
+        "co_reported_determination_primary_p_raw": 1.7278603148724105e-06
+      }
+    },
+    {
+      "hypothesis_id": "H3",
+      "n_units": 1000,
+      "mean_diff": 0.76090296,
+      "ci_low": 0.7424715595,
+      "ci_high": 0.7788436375,
+      "wilcoxon_stat": null,
+      "p_value_raw": 1.0,
+      "p_value_holm": 1.0,
+      "details": {
+        "best_attacker": "hist_gbdt",
+        "per_attacker_auc": {
+          "hist_gbdt": 0.76090296,
+          "logreg_l2": 0.7296177
+        },
+        "equivalence_bound": 0.6,
+        "p_one_sided": 1.0,
+        "passes_unadjusted_ci_lt_bound": false,
+        "hypothesis_supported": false
+      }
+    }
+  ],
+  "metadata": {
+    "hardware": {
+      "machine": "arm64",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "python": "3.11.17"
+    },
+    "h5_descriptive_deal_loss_cis": {
+      "S-Syn": {
+        "voluntary": {
+          "deal_loss_rate_mean": 0.25882352941176473,
+          "ci95_low": 0.16470588235294117,
+          "ci95_high": 0.35294117647058826,
+          "ir_violation_rate_all": 0.0
+        },
+        "determination_primary": {
+          "deal_loss_rate_mean": 1.1102230246251565e-16,
+          "ci95_low": 1.1102230246251565e-16,
+          "ci95_high": 1.1102230246251565e-16,
+          "ir_violation_rate_all": 0.2711312678285324
+        },
+        "determination_sensitivity": {
+          "deal_loss_rate_mean": 0.23529411764705882,
+          "ci95_low": 0.15294117647058825,
+          "ci95_high": 0.32941176470588235,
+          "ir_violation_rate_all": 0.0
+        }
+      },
+      "S-ANL": {
+        "voluntary": {
+          "deal_loss_rate_mean": 0.21870231938438975,
+          "ci95_low": 0.11356206831407899,
+          "ci95_high": 0.33593357858441913,
+          "ir_violation_rate_all": 0.0
+        },
+        "determination_primary": {
+          "deal_loss_rate_mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "ir_violation_rate_all": 0.03333333333333333
+        },
+        "determination_sensitivity": {
+          "deal_loss_rate_mean": 0.1,
+          "ci95_low": 0.0,
+          "ci95_high": 0.23333333333333334,
+          "ir_violation_rate_all": 0.0
+        }
+      },
+      "S-CaSiNo": {
+        "voluntary": {
+          "deal_loss_rate_mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "ir_violation_rate_all": 0.0
+        },
+        "determination_primary": {
+          "deal_loss_rate_mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "ir_violation_rate_all": 0.0
+        },
+        "determination_sensitivity": {
+          "deal_loss_rate_mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "ir_violation_rate_all": 0.0
+        }
+      }
+    },
+    "mandatory_disclosures": {
+      "anl2026_objective_caveat": "ANL 2026 finalists were designed for the combined opp_anl2026 objective (normalized advantage + preference-concealing share), whereas our shootout evaluates raw individual advantage E[u - r] and Nash-product efficiency across the 8-agent CPU-compatible incomplete-information roster (which includes pure-utility MiCRO and Boulware).",
+      "trust_models": {
+        "Oracle-Nash": "Omniscient",
+        "SAO Finalists (ANL)": "No trusted party",
+        "Validated Klein Single-Text": "Sees accept/reject votes only",
+        "Split-the-Difference": "Sees sealed offers",
+        "CaSiNo Humans": "No trusted party",
+        "Agent-Mediate (v0.3.0 / Rules v1.5.0)": "Operator sees sealed private inputs (no TEE/MPC in v0.3.0)"
+      }
+    }
+  }
+}
