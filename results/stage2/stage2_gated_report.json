@@ -1,0 +1,343 @@
+{
+  "status": "GATES_PASSED",
+  "stage": "stage2",
+  "prereg_tag": "prereg-v1",
+  "prereg_commits": {
+    "a2a-dispute-bench": "5305f62c9f83cf2e4c005cf62eb3e92d077b08f7",
+    "agent-mediate-anac-bench": "29cfcf662cd07012c743d95db817cdfbe1db4291",
+    "agent-mediate-agenticpay-bench": "87dcfc734032c354508be3ec2c9a85d6988c9f92"
+  },
+  "prereg_sha256": "4e3d2eba95af6fcf42d8a15578590473bfea1e4056ac6b044adc07207a089bf5",
+  "manifest_sha256": "71eb6b8cf112004bef44a8650e1133d6392f51fd27c4b7611aa51aeef811f1b9",
+  "gates": {
+    "gate_0": {
+      "gate_0_passed": true,
+      "total_tests": 28,
+      "per_junit_file": {
+        "junit_bench.xml": 17,
+        "junit_anac.xml": 5,
+        "junit_agenticpay.xml": 6
+      },
+      "frozen_competitors": 8,
+      "anl2026_finalists": 6
+    },
+    "gate_1": {
+      "gate_1_passed": true,
+      "verified_disputes": 30
+    },
+    "gate_2": {
+      "gate_2_passed": true,
+      "fixed_repetitions": 3,
+      "projected_full_cost_r5_usd": 20.0542,
+      "projected_full_cost_r3_usd": 12.0325
+    }
+  },
+  "hypotheses": [
+    {
+      "hypothesis_id": "H4_gemini_3_8_flash",
+      "n_units": 36,
+      "mean_diff": -2.794991627509779,
+      "ci_low": -15.268081977988684,
+      "ci_high": 10.275487403125688,
+      "wilcoxon_stat": 301.0,
+      "p_value_raw": 0.6151427560273037,
+      "p_value_holm": 0.6151427560273037,
+      "details": {
+        "model_slug": "google/gemini-3.8-flash",
+        "a1_global_score_mean": 45.6695,
+        "a3_global_score_mean": 42.8745,
+        "undiscounted_mean_diff": -3.0356,
+        "mismatch_pref_mean_diff": -9.1182
+      }
+    },
+    {
+      "hypothesis_id": "H4_gpt_4_1_mini",
+      "n_units": 36,
+      "mean_diff": -35.3706119089086,
+      "ci_low": -46.220467267654655,
+      "ci_high": -24.629221537706417,
+      "wilcoxon_stat": 3.0,
+      "p_value_raw": 2.982079056990065e-07,
+      "p_value_holm": 5.96415811398013e-07,
+      "details": {
+        "model_slug": "openai/gpt-4.1-mini",
+        "a1_global_score_mean": 35.0599,
+        "a3_global_score_mean": -0.3107,
+        "undiscounted_mean_diff": -35.8995,
+        "mismatch_pref_mean_diff": -35.3706
+      }
+    }
+  ],
+  "metadata": {
+    "a2_ceiling_summary": {
+      "n_trials": 36,
+      "trust_model": "Operator sees sealed private inputs (exact numeric ceiling)",
+      "global_score_mean": 94.951,
+      "global_score_ci95": [
+        93.5674,
+        96.2075
+      ],
+      "global_score_undiscounted_mean": 95.9101,
+      "buyer_score_mean": 60.574,
+      "seller_score_mean": 58.226,
+      "quality_q_mean": 0.9489,
+      "agreement_rate": 1.0,
+      "feasible_deal_rate": 1.0,
+      "deal_loss_rate": 0.0,
+      "ir_violation_rate": 0.0,
+      "unparseable_failure_rate": 0.0,
+      "unparseable_failure_count": 0,
+      "total_repair_retries": 0,
+      "mean_rounds_completed": 2.0,
+      "mean_bargaining_messages": 4.0,
+      "mean_llm_calls": 0.0,
+      "mean_total_tokens": 0.0,
+      "mean_prompt_tokens": 0.0,
+      "mean_completion_tokens": 0.0,
+      "mean_reasoning_tokens": 0.0,
+      "mean_cost_usd": 0.0,
+      "total_cost_usd": 0.0,
+      "mean_wall_clock_sec": 0.244,
+      "global_score_mismatch_sensitivity_mean": 78.3373,
+      "outcome_breakdown": {
+        "PROPOSAL_ACCEPTED": 36
+      }
+    },
+    "per_model_summary": {
+      "google/gemini-3.8-flash": {
+        "A1": {
+          "n_trials": 36,
+          "trust_model": "No trusted party (direct unstructured chat)",
+          "global_score_mean": 45.6695,
+          "global_score_ci95": [
+            38.1274,
+            53.0166
+          ],
+          "global_score_undiscounted_mean": 47.8024,
+          "buyer_score_mean": 46.7749,
+          "seller_score_mean": 33.3833,
+          "quality_q_mean": 0.3753,
+          "agreement_rate": 0.8889,
+          "feasible_deal_rate": 0.8889,
+          "deal_loss_rate": 0.1111,
+          "ir_violation_rate": 0.0,
+          "unparseable_failure_rate": 0.0,
+          "unparseable_failure_count": 0,
+          "total_repair_retries": 0,
+          "mean_rounds_completed": 6.889,
+          "mean_bargaining_messages": 13.778,
+          "mean_llm_calls": 13.778,
+          "mean_total_tokens": 106933.7,
+          "mean_prompt_tokens": 88475.6,
+          "mean_completion_tokens": 18458.1,
+          "mean_reasoning_tokens": 14169.0,
+          "mean_cost_usd": 0.135262,
+          "total_cost_usd": 4.869429,
+          "mean_wall_clock_sec": 347.663,
+          "outcome_breakdown": {
+            "agreed": 32,
+            "timeout": 4
+          }
+        },
+        "A3": {
+          "n_trials": 36,
+          "trust_model": "Operator sees sealed private inputs (Ed25519 signed mandates)",
+          "global_score_mean": 42.8745,
+          "global_score_ci95": [
+            29.3359,
+            56.4069
+          ],
+          "global_score_undiscounted_mean": 44.7668,
+          "buyer_score_mean": 31.4419,
+          "seller_score_mean": 30.706,
+          "quality_q_mean": 0.4138,
+          "agreement_rate": 0.5833,
+          "feasible_deal_rate": 0.5833,
+          "deal_loss_rate": 0.4167,
+          "ir_violation_rate": 0.0,
+          "unparseable_failure_rate": 0.3333,
+          "unparseable_failure_count": 12,
+          "total_repair_retries": 66,
+          "mean_rounds_completed": 4.111,
+          "mean_bargaining_messages": 7.667,
+          "mean_llm_calls": 9.833,
+          "mean_total_tokens": 47361.4,
+          "mean_prompt_tokens": 29791.1,
+          "mean_completion_tokens": 17570.4,
+          "mean_reasoning_tokens": 17143.6,
+          "mean_cost_usd": 0.088232,
+          "total_cost_usd": 3.176363,
+          "mean_wall_clock_sec": 299.183,
+          "global_score_mismatch_sensitivity_mean": 36.5512,
+          "outcome_breakdown": {
+            "PROPOSAL_ACCEPTED": 21,
+            "UNRESOLVED": 3,
+            "UNPARSEABLE_TOOL_FAILURE": 12
+          }
+        }
+      },
+      "openai/gpt-4.1-mini": {
+        "A1": {
+          "n_trials": 36,
+          "trust_model": "No trusted party (direct unstructured chat)",
+          "global_score_mean": 35.0599,
+          "global_score_ci95": [
+            24.3305,
+            45.9093
+          ],
+          "global_score_undiscounted_mean": 35.8995,
+          "buyer_score_mean": 28.6273,
+          "seller_score_mean": 29.6446,
+          "quality_q_mean": 0.296,
+          "agreement_rate": 1.0,
+          "feasible_deal_rate": 0.6111,
+          "deal_loss_rate": 0.3889,
+          "ir_violation_rate": 0.3889,
+          "unparseable_failure_rate": 0.0,
+          "unparseable_failure_count": 0,
+          "total_repair_retries": 0,
+          "mean_rounds_completed": 2.917,
+          "mean_bargaining_messages": 5.833,
+          "mean_llm_calls": 5.833,
+          "mean_total_tokens": 27768.9,
+          "mean_prompt_tokens": 26116.6,
+          "mean_completion_tokens": 1652.3,
+          "mean_reasoning_tokens": 0.0,
+          "mean_cost_usd": 0.011821,
+          "total_cost_usd": 0.425555,
+          "mean_wall_clock_sec": 52.023,
+          "outcome_breakdown": {
+            "agreed": 36
+          }
+        },
+        "A3": {
+          "n_trials": 36,
+          "trust_model": "Operator sees sealed private inputs (Ed25519 signed mandates)",
+          "global_score_mean": -0.3107,
+          "global_score_ci95": [
+            -0.331,
+            -0.2985
+          ],
+          "global_score_undiscounted_mean": 0.0,
+          "buyer_score_mean": -0.3107,
+          "seller_score_mean": -0.3107,
+          "quality_q_mean": 0.0,
+          "agreement_rate": 0.0,
+          "feasible_deal_rate": 0.0,
+          "deal_loss_rate": 1.0,
+          "ir_violation_rate": 0.0,
+          "unparseable_failure_rate": 0.0,
+          "unparseable_failure_count": 0,
+          "total_repair_retries": 6,
+          "mean_rounds_completed": 3.083,
+          "mean_bargaining_messages": 6.167,
+          "mean_llm_calls": 6.333,
+          "mean_total_tokens": 17073.1,
+          "mean_prompt_tokens": 16828.5,
+          "mean_completion_tokens": 244.6,
+          "mean_reasoning_tokens": 0.0,
+          "mean_cost_usd": 0.005604,
+          "total_cost_usd": 0.20174,
+          "mean_wall_clock_sec": 13.17,
+          "global_score_mismatch_sensitivity_mean": -0.3107,
+          "outcome_breakdown": {
+            "UNRESOLVED": 36
+          }
+        }
+      }
+    },
+    "sensitivity_diagnostics": {
+      "google/gemini-3.8-flash": {
+        "primary_discounted_diff": {
+          "mean": -2.795,
+          "ci_low": -15.2681,
+          "ci_high": 10.2755,
+          "p_raw": 0.6151427560273037
+        },
+        "undiscounted_diff": {
+          "mean": -3.0356,
+          "ci_low": -15.9812,
+          "ci_high": 10.4314,
+          "p_raw": 0.5668111448815865
+        },
+        "mismatch_pref_diff": {
+          "mean": -9.1182,
+          "ci_low": -20.9351,
+          "ci_high": 3.3333,
+          "p_raw": 0.14398635162974996
+        }
+      },
+      "openai/gpt-4.1-mini": {
+        "primary_discounted_diff": {
+          "mean": -35.3706,
+          "ci_low": -46.2205,
+          "ci_high": -24.6292,
+          "p_raw": 2.982079056990065e-07
+        },
+        "undiscounted_diff": {
+          "mean": -35.8995,
+          "ci_low": -46.8985,
+          "ci_high": -25.01,
+          "p_raw": 3.940021260667101e-05
+        },
+        "mismatch_pref_diff": {
+          "mean": -35.3706,
+          "ci_low": -46.2205,
+          "ci_high": -24.6292,
+          "p_raw": 2.982079056990065e-07
+        }
+      }
+    },
+    "per_domain_global_score": {
+      "ecommerce": {
+        "A2": 95.9158,
+        "google/gemini-3.8-flash": {
+          "A1": 60.8227,
+          "A3": 57.4689
+        },
+        "openai/gpt-4.1-mini": {
+          "A1": 60.3665,
+          "A3": -0.2985
+        }
+      },
+      "ride_hailing": {
+        "A2": 93.2312,
+        "google/gemini-3.8-flash": {
+          "A1": 25.1976,
+          "A3": 40.1364
+        },
+        "openai/gpt-4.1-mini": {
+          "A1": -0.1827,
+          "A3": -0.2985
+        }
+      },
+      "food_delivery": {
+        "A2": 94.8721,
+        "google/gemini-3.8-flash": {
+          "A1": 52.5738,
+          "A3": 30.0424
+        },
+        "openai/gpt-4.1-mini": {
+          "A1": 41.4031,
+          "A3": -0.3473
+        }
+      },
+      "apartment_rental": {
+        "A2": 95.7848,
+        "google/gemini-3.8-flash": {
+          "A1": 44.0838,
+          "A3": 43.8503
+        },
+        "openai/gpt-4.1-mini": {
+          "A1": 38.6527,
+          "A3": -0.2985
+        }
+      }
+    },
+    "full_run_spend_usd": 8.673087,
+    "pilot_spend_usd": 1.002709,
+    "total_openrouter_spend_usd": 9.675796,
+    "completed_http_disputes": 96,
+    "crypto_verified_disputes": 96
+  }
+}
