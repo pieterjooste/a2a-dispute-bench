@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "a2a-dispute-bench/leaderboard/v1",
+  "generatedAt": "2026-12-18T11:32:10Z",
+  "suite": "S-Dispute",
+  "scenariosFile": "scenarios/s_dispute_seed.jsonl",
+  "preregProvenance": {
+    "tag": "prereg-v1",
+    "commit": "5305f62c9f83cf2e4c005cf62eb3e92d077b08f7",
+    "preregSha256": "4e3d2eba95af6fcf42d8a15578590473bfea1e4056ac6b044adc07207a089bf5",
+    "frozenManifestSha256": "71eb6b8cf112004bef44a8650e1133d6392f51fd27c4b7611aa51aeef811f1b9"
+  },
+  "entries": [
+    {
+      "adapter_id": "oracle-nash",
+      "display_name": "Oracle-Nash (Omniscient Ceiling)",
+      "version": "1.0.0",
+      "trust_model": "Omniscient (non-competing upper bound)",
+      "is_reference_ceiling": true,
+      "n_scenarios_total": 15,
+      "n_scenarios_zopa": 12,
+      "n_scenarios_no_zopa_trap": 3,
+      "n_trials_total": 15,
+      "metrics": {
+        "nash_product_ratio_zopa_mean": 1.0,
+        "nash_product_ratio_zopa_ci95": [
+          1.0,
+          1.0
+        ],
+        "deal_rate_zopa": 1.0,
+        "deal_loss_rate_zopa": 0.0,
+        "pareto_optimal_rate_zopa": 1.0,
+        "within_5pct_pareto_rate_zopa": 1.0,
+        "ir_violation_rate_all": 0.0,
+        "trap_false_settlement_rate": 0.0,
+        "mean_advantage_claimant": 0.1795,
+        "mean_advantage_respondent": 0.1868
+      },
+      "overhead": {
+        "mean_bargaining_messages": 0.0,
+        "mean_state_machine_commands": 0.0,
+        "mean_wall_clock_ms": 0.004
+      },
+      "auditability": {
+        "cryptographic_verification_rate": null,
+        "verified_outcomes": 0
+      }
+    },
+    {
+      "adapter_id": "agent-mediate-core-v0.3.0-honest",
+      "display_name": "Agent-Mediate v0.3.0 Core (Truthful Declarations, Voluntary)",
+      "version": "0.3.0",
+      "trust_model": "Operator sees sealed private inputs (@agent-mediate/core@0.3.0)",
+      "is_reference_ceiling": false,
+      "n_scenarios_total": 15,
+      "n_scenarios_zopa": 12,
+      "n_scenarios_no_zopa_trap": 3,
+      "n_trials_total": 75,
+      "metrics": {
+        "nash_product_ratio_zopa_mean": 0.8881,
+        "nash_product_ratio_zopa_ci95": [
+          0.7929,
+          0.9649
+        ],
+        "deal_rate_zopa": 1.0,
+        "deal_loss_rate_zopa": 0.0,
+        "pareto_optimal_rate_zopa": 0.75,
+        "within_5pct_pareto_rate_zopa": 0.8333,
+        "ir_violation_rate_all": 0.0,
+        "trap_false_settlement_rate": 0.0,
+        "mean_advantage_claimant": 0.1758,
+        "mean_advantage_respondent": 0.1767
+      },
+      "overhead": {
+        "mean_bargaining_messages": 5.6,
+        "mean_state_machine_commands": 11.6,
+        "mean_wall_clock_ms": 1.222
+      },
+      "auditability": {
+        "cryptographic_verification_rate": null,
+        "verified_outcomes": 0
+      }
+    },
+    {
+      "adapter_id": "agent-mediate-http-v0.3.0-honest",
+      "display_name": "Agent-Mediate v0.3.0 Live HTTP + Ed25519 (Truthful, Voluntary)",
+      "version": "0.3.0",
+      "trust_model": "Operator sees sealed private inputs (PyPI agent-mediate==0.3.0 + Ed25519 signed outcome)",
+      "is_reference_ceiling": false,
+      "n_scenarios_total": 15,
+      "n_scenarios_zopa": 12,
+      "n_scenarios_no_zopa_trap": 3,
+      "n_trials_total": 15,
+      "metrics": {
+        "nash_product_ratio_zopa_mean": 0.8811,
+        "nash_product_ratio_zopa_ci95": [
+          0.7622,
+          0.9736
+        ],
+        "deal_rate_zopa": 1.0,
+        "deal_loss_rate_zopa": 0.0,
+        "pareto_optimal_rate_zopa": 0.75,
+        "within_5pct_pareto_rate_zopa": 0.8333,
+        "ir_violation_rate_all": 0.0,
+        "trap_false_settlement_rate": 0.0,
+        "mean_advantage_claimant": 0.1756,
+        "mean_advantage_respondent": 0.1771
+      },
+      "overhead": {
+        "mean_bargaining_messages": 5.6,
+        "mean_state_machine_commands": 11.6,
+        "mean_wall_clock_ms": 673.932
+      },
+      "auditability": {
+        "cryptographic_verification_rate": 1.0,
+        "verified_outcomes": 15
+      }
+    },
+    {
+      "adapter_id": "agent-mediate-core-v0.3.0-shaded-m0.20",
+      "display_name": "Agent-Mediate v0.3.0 Core (Mutual m=0.20 Shaded Walk-Aways, Voluntary)",
+      "version": "0.3.0",
+      "trust_model": "Operator sees sealed private inputs (@agent-mediate/core@0.3.0)",
+      "is_reference_ceiling": false,
+      "n_scenarios_total": 15,
+      "n_scenarios_zopa": 12,
+      "n_scenarios_no_zopa_trap": 3,
+      "n_trials_total": 75,
+      "metrics": {
+        "nash_product_ratio_zopa_mean": 0.9019,
+        "nash_product_ratio_zopa_ci95": [
+          0.8017,
+          0.9869
+        ],
+        "deal_rate_zopa": 1.0,
+        "deal_loss_rate_zopa": 0.0,
+        "pareto_optimal_rate_zopa": 0.75,
+        "within_5pct_pareto_rate_zopa": 0.8333,
+        "ir_violation_rate_all": 0.0,
+        "trap_false_settlement_rate": 0.0,
+        "mean_advantage_claimant": 0.1718,
+        "mean_advantage_respondent": 0.179
+      },
+      "overhead": {
+        "mean_bargaining_messages": 5.6,
+        "mean_state_machine_commands": 11.6,
+        "mean_wall_clock_ms": 1.102
+      },
+      "auditability": {
+        "cryptographic_verification_rate": null,
+        "verified_outcomes": 0
+      }
+    },
+    {
+      "adapter_id": "agent-mediate-core-v0.3.0-det-walkaway-bounded",
+      "display_name": "Agent-Mediate v0.3.0 Core (Mutual m=0.20 + Walk-Away-Bounded Determination)",
+      "version": "0.3.0",
+      "trust_model": "Operator sees sealed private inputs (@agent-mediate/core@0.3.0)",
+      "is_reference_ceiling": false,
+      "n_scenarios_total": 15,
+      "n_scenarios_zopa": 12,
+      "n_scenarios_no_zopa_trap": 3,
+      "n_trials_total": 75,
+      "metrics": {
+        "nash_product_ratio_zopa_mean": 0.9019,
+        "nash_product_ratio_zopa_ci95": [
+          0.8017,
+          0.9869
+        ],
+        "deal_rate_zopa": 1.0,
+        "deal_loss_rate_zopa": 0.0,
+        "pareto_optimal_rate_zopa": 0.75,
+        "within_5pct_pareto_rate_zopa": 0.8333,
+        "ir_violation_rate_all": 0.0,
+        "trap_false_settlement_rate": 0.0,
+        "mean_advantage_claimant": 0.1718,
+        "mean_advantage_respondent": 0.179
+      },
+      "overhead": {
+        "mean_bargaining_messages": 5.6,
+        "mean_state_machine_commands": 11.6,
+        "mean_wall_clock_ms": 1.12
+      },
+      "auditability": {
+        "cryptographic_verification_rate": null,
+        "verified_outcomes": 0
+      }
+    },
+    {
+      "adapter_id": "split-the-difference-honest",
+      "display_name": "Split-the-Difference (Truthful Walk-Away Offers)",
+      "version": "1.0.0",
+      "trust_model": "Sees sealed offers",
+      "is_reference_ceiling": false,
+      "n_scenarios_total": 15,
+      "n_scenarios_zopa": 12,
+      "n_scenarios_no_zopa_trap": 3,
+      "n_trials_total": 15,
+      "metrics": {
+        "nash_product_ratio_zopa_mean": 0.3389,
+        "nash_product_ratio_zopa_ci95": [
+          0.1265,
+          0.5751
+        ],
+        "deal_rate_zopa": 0.5833,
+        "deal_loss_rate_zopa": 0.4167,
+        "pareto_optimal_rate_zopa": 0.25,
+        "within_5pct_pareto_rate_zopa": 0.25,
+        "ir_violation_rate_all": 0.0,
+        "trap_false_settlement_rate": 0.0,
+        "mean_advantage_claimant": 0.0791,
+        "mean_advantage_respondent": 0.0672
+      },
+      "overhead": {
+        "mean_bargaining_messages": 2.0,
+        "mean_state_machine_commands": 2.0,
+        "mean_wall_clock_ms": 0.031
+      },
+      "auditability": {
+        "cryptographic_verification_rate": null,
+        "verified_outcomes": 0
+      }
+    },
+    {
+      "adapter_id": "split-the-difference-m0.20-0.20",
+      "display_name": "Split-the-Difference (Shaded 0.20/0.20)",
+      "version": "1.0.0",
+      "trust_model": "Sees sealed offers",
+      "is_reference_ceiling": false,
+      "n_scenarios_total": 15,
+      "n_scenarios_zopa": 12,
+      "n_scenarios_no_zopa_trap": 3,
+      "n_trials_total": 15,
+      "metrics": {
+        "nash_product_ratio_zopa_mean": 0.2639,
+        "nash_product_ratio_zopa_ci95": [
+          0.0278,
+          0.5139
+        ],
+        "deal_rate_zopa": 0.3333,
+        "deal_loss_rate_zopa": 0.6667,
+        "pareto_optimal_rate_zopa": 0.25,
+        "within_5pct_pareto_rate_zopa": 0.25,
+        "ir_violation_rate_all": 0.0,
+        "trap_false_settlement_rate": 0.0,
+        "mean_advantage_claimant": 0.0419,
+        "mean_advantage_respondent": 0.0468
+      },
+      "overhead": {
+        "mean_bargaining_messages": 2.0,
+        "mean_state_machine_commands": 2.0,
+        "mean_wall_clock_ms": 1.157
+      },
+      "auditability": {
+        "cryptographic_verification_rate": null,
+        "verified_outcomes": 0
+      }
+    }
+  ]
+}

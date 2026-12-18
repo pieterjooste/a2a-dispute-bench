@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "a2a-dispute-bench: Open Benchmark & Exact Discrete Scorer for Bilateral Agent-to-Agent Commercial Dispute Resolution"
+message: "If you use a2a-dispute-bench or its pre-registered evaluation harness in your research, please cite this software release."
+type: software
+version: "0.1.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+authors:
+  - family-names: Jooste
+    given-names: Pieter
+keywords:
+  - automated negotiation
+  - mediation
+  - agent-to-agent dispute resolution
+  - empirical game-theoretic analysis
+  - x402

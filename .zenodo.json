@@ -1,0 +1,24 @@
+{
+  "title": "a2a-dispute-bench: Open Benchmark & Exact Discrete Scorer for Bilateral Agent-to-Agent Commercial Dispute Resolution",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Neutral open benchmark suite, preference-mapping specification, exact discrete on-grid Pareto/Oracle-Nash scorer, artifact-derived pre-registration binding gates (prereg-v1), and arbiter-adapter harness for bilateral agent-to-agent (A2A) commercial dispute resolution across SLA remediation, partial refund + redelivery, and x402 / ERC-8183 USDC escrow disputes. Harness code is licensed under Apache-2.0; scenario suites and datasets are licensed under CC-BY-4.0.",
+  "creators": [
+    {
+      "name": "Jooste, Pieter",
+      "affiliation": "Agent-Mediate / ChildHealthForAll (Pty) Ltd"
+    }
+  ],
+  "keywords": [
+    "multi-agent systems",
+    "automated negotiation",
+    "dispute resolution",
+    "mediation",
+    "empirical game-theoretic analysis",
+    "agent-to-agent commerce",
+    "x402",
+    "benchmark"
+  ],
+  "notes": "Scenario and dataset files under scenarios/ and data/ are licensed under CC-BY-4.0 (see DATA_LICENSE); CaSiNo dialogues adapted from Chawla et al. (NAACL 2021, CC-BY-4.0)."
+}
