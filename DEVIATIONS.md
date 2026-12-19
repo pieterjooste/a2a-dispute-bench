@@ -9,4 +9,11 @@ Every methodological deviation from pre-registration (`prereg-v1`) or prior inte
 4. **Matched-twin pre-settlement `PartyView` equivalence test for H3:** Rather than testing ungrouped ZOPA classification on small `S-Syn`, H3 uses 1,000 matched-twin observer pairs (`scenarios/s_h3_twins.jsonl`) holding observer inputs fixed across ZOPA/no-ZOPA counterparty twins, evaluated with `GroupKFold(5)` on flattened `viewFor(state, party)` features (`upper 95% CI < 0.60`).
 
 ## Post-`prereg-v1` Deviations
-*(None yet.)*
+
+### 1. Erratum (2026-12-19): CaSiNo integrative / distributive dialogue counts in the `prereg-v1` text
+- `docs/preregistration.md` (§2 H2 row, §3 S-CaSiNo row) and `docs/mapping.md` state `779` integrative / `251` distributive dialogues. The hash-locked frozen inputs (`scenarios/s_casino.jsonl` profile weights and `data/casino.json`, both in `scenarios/MANIFEST.sha256` at `prereg-v1`) contain **`773` / `257`**. This is recomputed directly with `a2a_dispute_bench.casino.load_casino` (profiles are integrative iff the two parties' points-per-unit differ).
+- **Impact:** none on the analysis. Every Stage 1 computation used the frozen data (`773` / `257`). The prereg text figure was a typo made when the document was written. `docs/preregistration.md` stays byte-identical to `prereg-v1`; `docs/mapping.md` and `docs/related-work.md` are corrected.
+
+### 2. Manuscript correction (2026-12-19): `docs/benchmark_report.md` draft v2
+- The 18 December draft contained numbers that did not match the machine-generated result files (§2.2 cross-mechanism table, H1a p-value annotation, H5 bounded deal loss, H3 unpaired AUCs, seed-suite Pareto rate, Gate 0 test count). Draft v2 regenerates every number from the result files and lists each correction in §7 Errata. No analysis code or result artifact changed.
+- Draft v2 also adds two clearly labelled exploratory addenda run after `prereg-v1`: the H3 `presentProposal` ablation (`agent-mediate-anac-bench/scripts/run_h3_ablation.py`) and the Stage 2 A3′ uncapped re-run (`agent-mediate-agenticpay-bench/scripts/run_exploratory_a3_uncapped.py`).

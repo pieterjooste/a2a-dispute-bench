@@ -1,105 +1,253 @@
 # Pre-Registered External Benchmarking of Blind-Assisted Agent Mediation (`prereg-v1`) and the `a2a-dispute-bench` Commercial Dispute Suite
 
-- **Author:** Pieter Jooste (with research & engineering execution assisted by Claude Opus 5.5, Gemini Neon, and Gemini Carbon on Google Antigravity)
-- **Date:** December 18, 2026
-- **System Under Test (frozen, read-only):** `@agent-mediate/core@0.3.0` (npm) / `agent-mediate==0.3.0` (PyPI), `RULES_VERSION = "1.5.0"`, `RULES_HASH = d3d37841145623dc215cbfff36e18916d92e0c8d0fb40c69d233a66cc105cff5`
-- **Immutable Pre-Registration (`prereg-v1`):**
+- **Author:** Pieter Jooste (research and engineering execution assisted by Claude Opus 5.5, Gemini Neon and Gemini Carbon on Google Antigravity)
+- **Version:** Draft v2, 19 December 2026 (supersedes the 18 December draft; see §7 Errata)
+- **System under test (frozen, read-only):** `@agent-mediate/core@0.3.0` (npm) / `agent-mediate==0.3.0` (PyPI), `RULES_VERSION = "1.5.0"`, `RULES_HASH = d3d37841145623dc215cbfff36e18916d92e0c8d0fb40c69d233a66cc105cff5`
+- **Immutable pre-registration (`prereg-v1`):**
   - `a2a-dispute-bench`: `5305f62c9f83cf2e4c005cf62eb3e92d077b08f7` (`docs/preregistration.md` SHA-256 `4e3d2eba95af6fcf42d8a15578590473bfea1e4056ac6b044adc07207a089bf5`; `scenarios/MANIFEST.sha256` SHA-256 `71eb6b8cf112004bef44a8650e1133d6392f51fd27c4b7611aa51aeef811f1b9`)
   - `agent-mediate-anac-bench`: `29cfcf662cd07012c743d95db817cdfbe1db4291`
   - `agent-mediate-agenticpay-bench`: `87dcfc734032c354508be3ec2c9a85d6988c9f92`
+- **Source of every number below:** the machine-generated result files listed in §8. Where a number is exploratory or post hoc, it is labelled as such.
 
 ---
 
 ## Abstract
 
-As autonomous AI agents enter binding commercial workflows (API service-level agreements, automated software/data deliverables, and x402 / ERC-8183 milestone escrows), post-contract disputes require structured resolution mechanisms that respect principal walk-away mandates without forcing parties to expose raw valuations to their counterparty. We report a pre-registered, binding-gated external evaluation (`prereg-v1`) of **Agent-Mediate `v0.3.0` (`Rules v1.5.0`)** against four external benchmarks: (1) Automated Negotiating Agents Competition (ANL 2026) Simultaneous Alternating-Offers (SAO) finalists via Empirical Game-Theoretic Analysis (EGTA), (2) a validated Klein-style single-text mediator (after identifying three bugs in `negmas.st.HillClimbingSTMechanism`, confirmed and fixed upstream by the NegMAS maintainer), (3) `1,030` human bilateral negotiations from **CaSiNo** (`NAACL 2021`), and (4) `12` multi-issue commercial contract tasks from **AgenticPay** (`NeurIPS 2026`) across two LLM families (`google/gemini-3.8-flash` and `openai/gpt-4.1-mini`).
+As autonomous agents enter binding commercial workflows (API service-level agreements, data deliverables, x402 / ERC-8183 milestone escrows), post-contract disputes need resolution mechanisms that respect each principal's walk-away mandate without exposing private valuations to the counterparty. We report a pre-registered, code-gated evaluation (`prereg-v1`) of **Agent-Mediate `v0.3.0` (`Rules v1.5.0`)** against: (1) ANL 2026 alternating-offers (SAO) finalists, analysed as an empirical deployment game; (2) a validated Klein-style single-text mediator (built after we found three bugs in `negmas.st.HillClimbingSTMechanism`, since confirmed and fixed upstream by the NegMAS maintainer); (3) `1,030` human negotiations from **CaSiNo** (NAACL 2021); and (4) `12` multi-issue contract tasks from **AgenticPay** (NeurIPS 2026) with two LLM families (`google/gemini-3.8-flash`, `openai/gpt-4.1-mini`).
 
-Following an explicit anti-decision-gap publication pre-commitment, we report all six pre-registered hypotheses (`H1a`, `H1b`, `H2`, `H3`, `H4`, and descriptive `H5`) without post-hoc reshaping:
-- **Supported (`H2`, `p_Holm = 6.91e-06`):** On integrative CaSiNo profiles (`30` profiles across `773` dialogues), ex-ante equilibrium Agent-Mediate achieves **`100.0%` vs `55.5%`** exact on-grid Pareto-optimality (`+44.5 pp`, 95% CI `[+38.9, +49.5]`) and **`39.85` vs `38.00`** joint points (`+1.85`, 95% CI `[+1.60, +2.10]`), with `0.0%` walk-away violations.
-- **Not Supported (`H1a`, `H1b`, `H3`, `H4`) — Key Mechanism Diagnostics:**
-  - *Myerson–Satterthwaite equilibrium shading (`H1a`, `H5`):* On 1–5 issue synthetic domains (`S-Syn`, `N = 85` ZOPA), voluntary equilibrium Agent-Mediate (`0.7100` Nash ratio in `6.8` messages, `0.0%` IR violations) beats low/medium SAO budgets (`B = 10`: `0.5874`; `B = 100`: `0.5964`) but trails high-budget SAO (`B = 500`: `0.7989` in `438.7` messages, `p_Holm = 1.0`) due to `25.9%` mutual-shading deal loss.
-  - *Arbitration bounds (`H1b`):* Unclamped full-range final-offer determination incurs `27.1%` principal walk-away violations (`0.6958` Nash ratio); per-issue walk-away bounds eliminate violations (`0.0%`, `0.7358`), and on `S-ANL` (`N = 30`), equilibrium determination exceeds ANL `B = 500` (`0.8818` primary / `0.8716` bounded vs `0.8469`).
-  - *Pre-settlement stand-in audit (`H3`):* Matched-twin Round-2 `PartyView` auditing (`1,000` twin pairs, `10,000` views) achieved `max AUC = 0.7609` (`95% CI [0.7425, 0.7788]`), uncovering an unscaled 1:1 deficit-reflection stand-in truncation side-channel in `presentProposal` (`mechanism.ts` L735–766), while marginal `ΔAUC` on natural unpaired scenarios remained `+0.0433` and cross-protocol observer weight reconstruction was lowest for Agent-Mediate (`0.8361` vs `0.8729` SAO Boulware and `0.8838` Single-Text).
-  - *LLM translation vs. mechanism ceiling (`H4`):* On `S-AgenticPay`, exact deterministic translation (`A2`) scored **`94.95 / 100`** (`100%` deals, `4.0` messages, `0.0%` IR violations) — more than **2×** direct LLM chat (`A1`: `45.67` on `gemini-3.8-flash`, `35.06` on `gpt-4.1-mini`). Direct LLM tool-calling without a client-side normalization helper (`A3`) tied overall on `gemini-3.8-flash` (`42.87` vs `45.67`, `p_Holm = 0.615`; **`64.39` vs `47.27`** on completed HTTP disputes and **`73.68`** when settled, cutting tokens by `55.7%` and cost by `34.8%`, offset by Round-1 `max_tokens = 2048` thinking overflow and wall-clock timeouts) and stalled out safely on non-reasoning `gpt-4.1-mini` (`-0.31` vs `35.06`), **eliminating `A1`'s `38.9%` (`14/36`) money-losing walk-away violations down to `0.0%`**.
+We pre-registered **five confirmatory hypotheses tested as six Holm-corrected comparisons** (H4 is tested once per LLM family), plus one descriptive measure (H5). **One comparison is supported; five are not.**
 
-Alongside all reproducible evaluation artifacts, we release **`a2a-dispute-bench` (`v0.1.0`)**, an open `Apache-2.0` / `CC-BY-4.0` commercial post-contract A2A dispute benchmark (`15` seed scenarios across SLA remediation, partial refund + redelivery, and x402 / ERC-8183 USDC escrow release, reference adapters, and exact discrete scorer).
+- **Supported — H2 (`p_Holm = 6.9e-6`):** on integrative CaSiNo profiles (`30` profiles, `773` dialogues), equilibrium Agent-Mediate reaches **`100.0%` vs `55.5%`** exact Pareto-optimal outcomes and **`39.85` vs `38.00`** joint points, with no walk-away violations. Algorithmic baselines also beat humans here: the validated single-text mediator (truthful voting) also reaches `100.0%` / `39.57`, and 200-step SAO reaches `72.3%` / `39.28`.
+- **Not supported — H1a / H1b (vs ANL at 500 steps):** with both sides shading at equilibrium, voluntary Agent-Mediate scores `0.710` vs `0.799` mean Nash ratio on synthetic 1–5 issue disputes (two-sided `p = 0.998`). Its **median** per-scenario difference is `+0.001` and it scores higher in `43` of `82` non-tied scenarios; the mean deficit comes from **`25.9%` deal loss** under mutual shading (Myerson–Satterthwaite). Full-range binding determination removes deal loss but forces below-walk-away awards in **`27.1%`** of runs (`0.696`, significantly *worse* than ANL, `p_Holm = 0.026`). With determination bounded at walk-aways (pre-registered sensitivity arm), Agent-Mediate is **statistically indistinguishable** from 500-step ANL (`0.736` vs `0.799`, 95% CI `[−0.167, +0.035]`, `p = 0.37`) with **`0.0%`** violations and `7.7` vs `438.7` messages. Against 20-step ANL (`0.728`, `37.7` messages), voluntary Agent-Mediate is slightly lower.
+- **Not supported — H3 (counterparty privacy):** a matched-twin attacker predicts from the Round-2 view whether a zone of agreement exists with **AUC `0.761`** (target `< 0.60`). An exploratory ablation (§2.4) locates the cause in a **range mismatch**: the stand-in reflects the shortfall 1:1, but shortfalls and real zone widths span different ranges. The `Math.max(0, …)` clamp alone is not the cause (`0.757` without it). Linearly rescaling the shortfall onto the zone-width range passes the matched-twin test (`0.552`) but still fails the pre-registered unpaired robustness check.
+- **Not supported — H4 (LLM tool-calling vs direct LLM chat on AgenticPay):** Gemini: `42.87` vs `45.67` (`p_Holm = 0.62`, tie). gpt-4.1-mini: `−0.31` vs `35.06` (`p_Holm = 6.0e-7`, worse): through Agent-Mediate it reached **no deals (0/36)**, while in direct chat it closed all 36 but **`14/36` were below a principal's walk-away**. The exact-translation ceiling (A2: truthful, non-LLM) scores **`94.95`**, which bounds what better translation could achieve. An undisclosed `max_tokens` asymmetry penalised Gemini's A3 arm. In an exploratory uncapped re-run (§3.3), Gemini via Agent-Mediate scored `62.49` vs `45.67` for direct chat (`+16.8`; task-cluster 95% CI `[−4.7, +40.2]`, not confirmatory).
 
----
-
-## 1. Anti-Decision-Gap Enforcement & License Architecture
-
-Recent evaluation of autonomous research workflows (Agarwal & Sharma, *A Multi-Agent Research Lab for GLEE*, NeurIPS 2026 Interpreting Agent Behavior Workshop) documented a recurring "decision gap": validation checks that run in logs without gating downstream headline claims. In `a2a-dispute-bench`, `analysis.emit_gated_stage_report` enforces **code-level binding gates**:
-1. Expected SHA-256 digests for `docs/preregistration.md` and `scenarios/MANIFEST.sha256` are read directly from `git show prereg-v1:...` across all three repositories (`a2a-dispute-bench`, `agent-mediate-anac-bench`, `agent-mediate-agenticpay-bench`), blocking report emission on any post-tag drift.
-2. **Gate 0** parses machine-generated `pytest` JUnit XML artifacts (`28` unit tests verifying `< 1e-9` affine utility equivalence across NegMAS, CaSiNo, AgenticPay, and `@agent-mediate/core@0.3.0`) and `competitors.json` (`8` working incomplete-information agents including `6` ANL 2026 finalists).
-3. **Gate 1** verifies `30/30` stratified live HTTP disputes driven via PyPI `agent-mediate==0.3.0` against unchanged local `apps/api/src/server.ts`: `30/30` offline `Ed25519Signature2026` + public audit-chain verifications, `30/30` `RULES_HASH` matches, and `30/30` exact settlement-term parity with `runners/am-runner.mjs`.
-4. **Gate 2** verifies bit-for-bit `A1` score parity against unmodified `AgenticPay` (`OpenAILLM`) on a 3-task pilot and locks the Stage 2 repetition count `R` (`R = 3` vs `R = 5`) strictly from pilot token/USD telemetry prior to the 12-task run.
-
-To prevent GPL/AGPL contamination of the `Apache-2.0` benchmark harness, all NegMAS (`AGPL-3.0`) and ANL (`GPL-2.0+`) code is isolated in `agent-mediate-anac-bench` (`AGPL-3.0-or-later`, with unlicensed `anl-agents` installed strictly at runtime via `--no-deps`), and all AgenticPay (`MIT`) code is isolated in `agent-mediate-agenticpay-bench` (`MIT`).
+We also release **`a2a-dispute-bench` `v0.1.0`** (Apache-2.0 code / CC-BY-4.0 data): `15` author-built seed scenarios for post-contract commercial disputes, an exact discrete scorer, and an adapter interface with a mandatory trust-model disclosure.
 
 ---
 
-## 2. Stage 1 Results: Mechanism Shootout (`S-Syn`, `S-ANL`, `S-CaSiNo`) & `H3` Leakage Audit
+## 1. Pre-Registration Enforcement and License Architecture
 
-### 2.1 Confirmatory Stage 1 Hypothesis Family (`m = 4`, Holm–Bonferroni $\alpha = 0.05$)
+Recent work on autonomous research workflows (Agarwal & Sharma, *A Multi-Agent Research Lab for GLEE*, NeurIPS 2026 Interpreting Agent Behavior workshop) describes a "decision gap": validation checks that run in logs but do not gate headline claims. In `a2a-dispute-bench`, `analysis.emit_gated_stage_report` enforces code-level gates:
 
-| ID | Suite & Comparison | Primary Metric | AM Equilibrium | Baseline | Mean Diff (95% CI) | `p_raw` | `p_Holm` | Result |
+1. Expected SHA-256 digests of `docs/preregistration.md` and `scenarios/MANIFEST.sha256` are read from `git show prereg-v1:…` in all three repositories; report emission is blocked on any drift.
+2. **Gate 0** parses machine-generated `pytest` JUnit XML (`23` tests at Gate 0 on 15 Dec, `0` failed, `0` skipped; `31` tests today after Stage 2 and Stage 3a additions) and `competitors.json` (`8` working incomplete-information agents including `6` ANL 2026 finalists).
+3. **Gate 1** verifies `30/30` stratified live HTTP disputes via PyPI `agent-mediate==0.3.0` against the unchanged local server: `30/30` offline `Ed25519Signature2026` + audit-chain verifications, `30/30` `RULES_HASH` matches, `30/30` exact term parity with `runners/am-runner.mjs`.
+4. **Gate 2** verifies A1 scorer parity against unmodified AgenticPay (`OpenAILLM`) by replaying recorded completions (`6/6` within `1e-12`), and locks the Stage 2 repetition count from pilot cost telemetry only (`R = 3`).
+
+NegMAS (AGPL-3.0) and ANL (GPL-2.0+) code is isolated in `agent-mediate-anac-bench` (AGPL-3.0-or-later; `anl-agents` installed at runtime with `--no-deps`, never vendored). AgenticPay (MIT) code is isolated in `agent-mediate-agenticpay-bench` (MIT).
+
+---
+
+## 2. Stage 1: Mechanism Comparison (`S-Syn`, `S-ANL`, `S-CaSiNo`) and H3 Privacy Audit
+
+### 2.1 Confirmatory Stage 1 family (`m = 4`, Holm–Bonferroni, α = 0.05; all p-values two-sided Wilcoxon as pre-registered)
+
+| ID | Suite & comparison | Metric | Agent-Mediate | Baseline | Mean diff (95% CI) | `p_raw` | `p_Holm` | Result |
 |---|---|---|---:|---:|---|---:|---:|---|
-| **H1a** | `S-Syn` ZOPA (`N = 85`): `AM-Eq-Voluntary` vs ANL deployment-game eq. (`B = 500`) | On-grid Nash ratio | `0.7100` | `0.7989` | `-0.0889` (`[-0.1837, +0.0013]`) | `0.9982` *(one-dir; two-sided `0.068`)* | `1.000` | Not supported |
-| **H1b** | `S-Syn` ZOPA (`N = 85`): `AM-Eq-Determination` (full-range) vs ANL eq. (`B = 500`) | On-grid Nash ratio (`0.0` on IR viol.) | `0.6958` *(sens: `0.7358`)* | `0.7989` | `-0.1030` (`[-0.1765, -0.0300]`) | `0.00862` *(opp. sign)* | `0.0259` *(opp. sign)* | Not supported |
-| **H2** | `S-CaSiNo` integrative (`30` profiles / `773` dialogues): `AM-Eq-Voluntary` vs Humans | IUT: `% Pareto-opt` & `joint points` | `100.0%` / `39.85` pts | `55.5%` / `38.00` pts | `+44.5 pp` (`[+38.9, +49.5]`) / `+1.85` (`[+1.60, +2.10]`) | `1.73e-06` | **`6.91e-06`** | **Supported** |
-| **H3** | `S-H3` matched twins (`1,000` pairs / `10,000` Round-2 `PartyView`s) | Equivalence: `max AUC < 0.60` | `AUC = 0.7609` | Bound `0.6000` | `95% CI [0.7425, 0.7788]` | `1.000` | `1.000` | Not supported |
+| **H1a** | `S-Syn` ZOPA (`N = 85`): AM-Eq-Voluntary vs ANL deployment eq. (best budget `B = 500`) | Nash ratio | `0.7100` | `0.7989` | `−0.0889` (`[−0.1837, +0.0013]`) | `0.998` | `1.000` | Not supported |
+| **H1b** | Same, AM-Eq-Determination (full-range, primary) | Nash ratio (`0` on IR violation) | `0.6958` | `0.7989` | `−0.1030` (`[−0.1765, −0.0300]`) | `0.0086` | `0.0259` | Not supported (significant, **opposite** direction) |
+| **H2** | `S-CaSiNo` integrative (`30` profiles / `773` dialogues): AM-Eq-Voluntary vs humans | IUT: `% Pareto-opt` and joint points | `100.0%` / `39.85` | `55.5%` / `38.00` | `+44.5 pp` (`[+38.9, +49.5]`) / `+1.85` (`[+1.60, +2.10]`) | `1.7e-6` | **`6.9e-6`** | **Supported** |
+| **H3** | `S-H3` matched twins (`1,000` pairs / `10,000` Round-2 views) | Equivalence: `max AUC < 0.60` | `0.7609` | bound `0.60` | CI `[0.7425, 0.7788]` | `1.000` | `1.000` | Not supported |
 
-### 2.2 Cross-Mechanism Efficiency, Overhead & Trust-Model Comparison (`S-Syn` ZOPA `N = 85` & `S-ANL` `N = 30`)
+**Distributional detail (exploratory, same paired data):**
+- **H1a:** median per-scenario difference `+0.0013`; Agent-Mediate higher in `43`, lower in `39` of `82` non-tied scenarios. The mean deficit is driven by the scenarios that end without a deal (deal rate `74.1%` vs `96.5%`).
+- **H1b sensitivity (per-issue determination bounds at walk-away):** `0.7358` vs `0.7989`, mean diff `−0.063` (`[−0.167, +0.035]`), `p = 0.366`, median `+0.029`, higher in `53` of `83` non-tied scenarios, `0.0%` IR violations.
 
-*Caveat disclosure:* ANL 2026 finalists (`MirageV145`, `PerikosV3`, `AaNanteLucky`, `AgentNexus_2.0`, `Anchor`, `Snake`) were designed for the combined `opp_anl2026` objective (normalized advantage + opponent-modeling concealing share), whereas our shootout evaluates Nash-product efficiency and raw individual advantage `E[u - r]` across the 8-agent CPU-compatible incomplete-information roster (which also includes pure-utility `MiCRO` and `Boulware`).
+### 2.2 Cross-mechanism table (`S-Syn` ZOPA `N = 85`; `S-ANL` `N = 30`)
 
-| Mechanism Arm | Trust Model | `S-Syn` ZOPA Nash Ratio | `S-Syn` Deal % | `S-Syn` IR Viol. % (All `100`) | `S-Syn` Mean Msgs | `S-ANL` (`N = 30`) Nash Ratio |
-|---|---|---:|---:|---:|---:|---:|
-| **Oracle-Nash** | Omniscient | `1.0000` | `100.0%` | `0.0%` | `0.0` | `1.0000` |
-| **AM-Honest (Voluntary)** | Operator sees sealed private inputs | `0.9737` | `100.0%` | `0.0%` | `4.1` | `0.9427` |
-| **Validated Klein Single-Text (`200` steps, 1+2 issue)** | Sees accept/reject votes only | `0.8180` | `98.8%` | `0.0%` | `800.0` | `0.7310` |
-| **ANL Deployment-Game Eq. (`B = 500`)** | No trusted party | `0.7989` | `91.1%` | `0.0%` | `438.7` | `0.8469` |
-| **AM-Eq-Determination (Sensitivity: `W_i` Bounds)** | Operator sees sealed private inputs | `0.7358` | `78.8%` | **`0.0%`** | `10.1` | `0.8716` |
-| **AM-Eq-Voluntary (`H1a`)** | Operator sees sealed private inputs | `0.7100` | `74.1%` | **`0.0%`** | **`6.8`** | `0.5621` |
-| **AM-Eq-Determination (`H1b` Primary: Full-Range)** | Operator sees sealed private inputs | `0.6958` | `100.0%` | `27.1%` *(all `100`: `38.0%`)* | `11.1` | **`0.8818`** |
-| **ANL Deployment-Game Eq. (`B = 20`)** | No trusted party | `0.7308` | `86.4%` | `0.0%` | `19.4` | `0.7685` |
-| **ANL Deployment-Game Eq. (`B = 100`)** | No trusted party | `0.5964` | `71.6%` | `0.0%` | `96.2` | `0.7204` |
-| **ANL Deployment-Game Eq. (`B = 10`)** | No trusted party | `0.5874` | `72.5%` | `0.0%` | `9.8` | `0.6974` |
-| **Split-the-Difference (Truthful Walk-Aways)** | Sees sealed offers | `0.4859` | `58.8%` | `0.0%` | `2.0` | `0.7712` |
+*Caveats:* (a) ANL 2026 finalists (`MirageV145`, `PerikosV3`, `AaNanteLucky`, `AgentNexus_2.0`, `Anchor`, `Snake`) were designed for the combined `opp_anl2026` objective (normalized advantage + preference concealment), whereas we score Nash-product efficiency and raw advantage `E[u − r]`; the deployment game uses the 8-agent CPU-compatible roster, which also includes pure-utility `MiCRO` and `Boulware`. (b) Rows mix **equilibrium** play with **truthful** play; truthful rows are upper bounds on what those mechanisms achieve against strategic parties. (c) Messages are protocol-faithful counts, not comparable 1:1 across protocols as "rounds".
 
-**Descriptive `H5` (Equilibrium Cost of Strategic Shading — ZOPA Deal-Loss 95% CIs):**
-- `S-Syn` (`N = 85` ZOPA): `AM-Eq-Voluntary` deal loss = **`25.9%`** (`95% CI [16.5%, 35.3%]`), `0.0%` IR violations; `AM-Eq-Determination` (bounded sensitivity) deal loss = **`21.2%`** (`[12.9%, 30.6%]`), `0.0%` IR violations.
-- `S-CaSiNo` (`1,030` dialogues): `AM-Eq-Voluntary` deal loss = **`0.0%`** (`[0.0%, 0.0%]`) because the wide surplus above the 5-point walk-away absorbs equilibrium shading without breaking overlap.
+| Mechanism arm | Trust model | Behaviour | `S-Syn` Nash ratio | `S-Syn` deal % | `S-Syn` IR viol. % | `S-Syn` msgs | `S-ANL` Nash ratio |
+|---|---|---|---:|---:|---:|---:|---:|
+| Oracle-Nash | Omniscient | — | `1.0000` | `100.0%` | `0.0%` | `0.0` | `1.0000` |
+| AM-Honest (voluntary) | Operator sees sealed private inputs | Truthful | `0.9656` | `100.0%` | `0.0%` | `5.0` | `0.9502` |
+| ANL deployment eq. `B = 500` | No trusted party | Equilibrium | `0.7989` | `96.5%` | `0.0%` | `438.7` | `0.8469` |
+| AM-Eq-Determination (bounded, sensitivity) | Operator sees sealed private inputs | Equilibrium | `0.7358` | `76.5%` | `0.0%` | `7.7` | `0.8716` |
+| ANL deployment eq. `B = 20` | No trusted party | Equilibrium | `0.7284` | `95.3%` | `0.0%` | `37.7` | `0.6463` |
+| **AM-Eq-Voluntary (H1a)** | Operator sees sealed private inputs | Equilibrium | `0.7100` | `74.1%` | `0.0%` | `6.8` | `0.7461` |
+| AM-Eq-Determination (full-range, H1b primary) | Operator sees sealed private inputs | Equilibrium | `0.6958` | `100.0%` | **`27.1%`** | `9.0` | `0.8818` *(IR `3.3%`)* |
+| Validated Klein single-text (frontier reach `75.8%`) | Sees accept/reject votes only | Truthful voting | `0.6699` | `89.4%` | `0.0%` | `142.0` | `0.7095` |
+| ANL deployment eq. `B = 100` | No trusted party | Equilibrium | `0.5964` | `84.7%` | `0.0%` | `198.9` | `0.5708` |
+| ANL deployment eq. `B = 10` | No trusted party | Equilibrium | `0.5874` | `84.7%` | `0.0%` | `18.3` | `0.6845` |
+| Split-the-difference | Sees sealed offers | Truthful offers | `0.3308` | `51.8%` | `0.0%` | `2.0` | `0.5872` |
 
-### 2.3 `H3` Side-Channel Discovery & Exploratory Common-Observer Leakage
+*Notes.* IR violation rates are over all `100` `S-Syn` scenarios including `15` no-zone traps, where full-range determination forces an award in every run. The ANL deployment-game equilibrium is **non-monotonic in budget** (`B = 20` > `B = 100` on both suites); this reflects which strategy profile is selected in each budget's game, and is reported as found. `S-ANL` comparisons are exploratory and untested.
 
-In `@agent-mediate/core@0.3.0`, when declared walk-aways do not overlap, `presentProposal` (`mechanism.ts` L735–766) constructs a personal stand-in proposal by reflecting the declared deficit 1:1 below the observer's frontier ceiling: `rrRef = Math.max(0, urAtRc - deficitC)`. When `deficitC > urAtRc`, `Math.max(0, ...)` clamps `rrRef` to `0`, slightly compressing `openProposal` surplus above the observer's declared walk-away (`open_proposal_surplus_over_decl_walkaway`, standardized logistic coefficient `+0.8844`), yielding matched-twin `AUC = 0.7609`. On natural unpaired disputes (`s_h3_robustness.jsonl`, `N = 1,000`), observer own-inputs alone give `AUC = 0.8699` and adding the full Round-2 `PartyView` yields `0.9132` (`ΔAUC = +0.0433`, `95% CI [+0.0213, +0.0653]`). In exploratory cross-protocol common-observer reconstruction on `S-Syn`, Agent-Mediate leaked the least counterparty weight ordering (`kendall_optimality = 0.8361` vs `0.8729` SAO Boulware and `0.8838` Single-Text).
+### 2.3 H5 (descriptive): cost of strategic shading, and equilibrium diagnostics
+
+| Suite | Regime | ZOPA deal loss (95% CI) | IR viol. (all) | Selected equilibrium (claimant / respondent) | Out-of-grid ε-regret | Symmetric-eq. Nash ratio |
+|---|---|---|---:|---|---:|---:|
+| `S-Syn` | Voluntary | `25.9%` (`[16.5, 35.3]`) | `0.0%` | `m0.20 truthful` / `m0.35 truthful` | `0.0000` | `0.585` |
+| `S-Syn` | Determination, full-range | `0.0%` | `27.1%` | mixed, `m0.35` (hold / half-debluff / concentrated) | `0.0273` | `0.776` |
+| `S-Syn` | Determination, bounded | `23.5%` (`[15.3, 32.9]`) | `0.0%` | `m0.35 truthful hold` / same | `0.0001` | `0.736` |
+| `S-ANL` | Voluntary | `21.9%` (`[11.4, 33.6]`) | `0.0%` | mixed `m0.20`/`m0.35` truthful | `0.0000` | `0.760` |
+| `S-ANL` | Determination, full-range | `0.0%` | `3.3%` | `m0.35 truthful hold` / same | `0.0317` | `0.882` |
+| `S-ANL` | Determination, bounded | `10.0%` (`[0.0, 23.3]`) | `0.0%` | `m0.35 truthful hold` / same | `0.0002` | `0.872` |
+| `S-CaSiNo` | Voluntary | `0.0%` | `0.0%` | `m0.35 truthful` / same | `0.0000` | — |
+| `S-CaSiNo` | Determination (both) | `0.0%` | `0.0%` | `m0.35 truthful hold` / same | `0.0943` | — |
+
+**Disclosures.**
+1. **Equilibria sit at the edge of the strategy grid.** Almost every selected equilibrium uses the largest pre-registered shading level (`m = 0.35`). The out-of-grid ε-regret check (unilateral deviations including `liar(0.5)`) is ≈0 in voluntary mode, but non-trivial in determination mode (`0.027`–`0.094`), so H5 deal-loss estimates may be lower bounds. Future grids should extend to `m ≥ 0.5`.
+2. **Equilibrium selection.** Per the prereg's conservative tie-break, Agent-Mediate is evaluated at its *lowest* found equilibrium. On `S-ANL` voluntary, found equilibria range `0.746`–`0.864`; we report `0.746`.
+3. **Deviation robustness (exploratory).** Against honest play, `anchor` and `staller` deviations gain nothing (`0.000`); walk-away shading gains up to `+0.069` (`liar 0.35`); uninformed weight misreporting loses (`−0.084`); informed weight misreporting (requiring knowledge of the counterparty) gains `+0.040`.
+4. **Unexplained observation.** On integrative CaSiNo, AM-Eq-Voluntary's Nash ratio (`0.982`) exceeds AM-Honest's (`0.9575`). We report it without a confirmed explanation.
+
+**CaSiNo context for H2 (integrative, `773` dialogues):**
+
+| Arm | Trust model | Behaviour | `% Pareto-opt` | Joint points | Deal % |
+|---|---|---|---:|---:|---:|
+| Oracle-Nash | Omniscient | — | `100.0%` | `40.20` | `100.0%` |
+| AM-Honest | Operator sees sealed private inputs | Truthful | `100.0%` | `40.13` | `100.0%` |
+| **AM-Eq-Voluntary (H2)** | Operator sees sealed private inputs | Equilibrium | `100.0%` | `39.85` | `100.0%` |
+| Validated Klein single-text | Sees accept/reject votes only | Truthful voting | `100.0%` | `39.57` | `100.0%` |
+| ANL deployment eq. `B = 200` | No trusted party | Equilibrium | `72.3%` | `39.28` | `100.0%` |
+| **CaSiNo humans** | No trusted party | Human | `55.5%` | `38.00` | `97.9%` |
+| ANL deployment eq. `B = 20` | No trusted party | Equilibrium | `27.3%` | `36.81` | `100.0%` |
+| Split-the-difference | Sees sealed offers | Truthful offers | `0.0%` | `37.00` | `100.0%` |
+
+On the identical-priority (distributive) subset (`6` profiles, `257` dialogues) every complete split is Pareto-optimal; humans reach `96.5%` (walk-aways score `0`) and all algorithmic arms `100.0%`.
+
+The CaSiNo walk-away (5 points of 36) is far below typical outcomes, so shading never breaks agreement there; this is why H5 deal loss is `0.0%` on CaSiNo and should not be generalised to tight-margin disputes.
+
+### 2.4 H3: Round-2 privacy audit and exploratory ablation
+
+**Confirmatory result.** At the top of Round 2, before either side submits, an attacker that sees one party's own inputs and its `PartyView` predicts whether the declared walk-aways overlap with AUC `0.7609` (gradient-boosted trees; logistic regression `0.7296`). The dominant feature is the shown proposal's surplus over the observer's declared walk-away (standardized logistic coefficient `+0.88`). In `@agent-mediate/core@0.3.0`, when declared walk-aways do not overlap, `presentProposal` shows each side a stand-in proposal whose pseudo-zone width equals the declared shortfall (reflected 1:1 below the observer's frontier ceiling). When walk-aways do overlap, the real proposal reflects the actual zone width. The two cases are indistinguishable only if shortfalls and zone widths have the same distribution under the deployment prior. The mechanism cannot guarantee that, and the `S-H3` twins do not have it.
+
+**Exploratory robustness check (pre-registered criterion: ΔAUC upper CI `< 0.05`) — also fails:** on `1,000` unpaired scenarios, own inputs alone give AUC `0.7907` and own inputs + Round-2 view give `0.8340` (ΔAUC `+0.0433`, 95% CI `[+0.0213, +0.0653]`).
+
+**Exploratory ablation (not pre-registered; throwaway patched copies of `@agent-mediate/core@0.3.0`, identical pipeline; `agent-mediate-anac-bench/scripts/run_h3_ablation.py`):**
+
+| Variant of the no-zone stand-in | Matched-twin max AUC (95% CI) | Passes `< 0.60`? | Unpaired ΔAUC (95% CI) |
+|---|---|---|---|
+| `baseline` (v0.3.0, reproduces confirmatory run) | `0.7609` (`[0.7425, 0.7788]`) | No | `+0.0433` (`[+0.0213, +0.0653]`) |
+| `noclamp` (drop `Math.max(0, …)`) | `0.7566` (`[0.7379, 0.7749]`) | No | `+0.0425` (`[+0.0201, +0.0641]`) |
+| `smooth` (exponential map onto `(0, urAtRc]`) | `0.7973` (`[0.7808, 0.8135]`) | No (worse) | `+0.0611` (`[+0.0375, +0.0853]`) |
+| `linear_rescale` (shortfall range `(0, 1 − urAtRc]` mapped linearly onto `[0, urAtRc]`) | `0.5518` (`[0.5354, 0.5685]`) | **Yes** | `+0.0414` (`[+0.0227, +0.0660]`) |
+| `indep_split` (width keyed to secret `split`, independent of shortfall) | `0.5973` (`[0.5814, 0.6132]`) | No (borderline) | `+0.0526` (`[+0.0343, +0.0699]`) |
+| `own_only` (reference bound: shown terms never depend on counterparty walk-away) | `0.5051` (`[0.4989, 0.5140]`) | **Yes** | `+0.0085` (`[−0.0052, +0.0220]`) |
+
+**Interpretation.**
+- **Range mismatch, not the clamp.** Dropping the clamp changes AUC by only `−0.004`. In the observer's counterparty-utility units, the shortfall ranges over `(0, 1 − urAtRc]` while a real zone's width ranges over `[0, urAtRc]`. Reflecting 1:1 therefore produces stand-in surpluses whose range differs from real proposals.
+- **Linear rescaling fixes the matched-twin channel.** Mapping the shortfall's range linearly onto the zone-width range (the fix proposed in the 18 Dec draft) passes the confirmatory criterion (`0.5518`, CI upper `0.5685`). A non-linear (exponential) map makes the leak worse (`0.7973`), so the exact form matters.
+- **The robustness check still fails.** On natural unpaired scenarios, the linear rescale leaves ΔAUC unchanged (`+0.0414`, CI upper `0.0660` > `0.05`). Matching *ranges* does not match the *distributions* of shortfalls and zone widths under a given prior. Only the `own_only` reference bound (Round-2 terms independent of the counterparty walk-away) passes both criteria, and that bound would need a different reveal/settlement step to be deployable.
+- **Bottom line.** The linear rescale is a cheap, worthwhile v0.4.0 candidate that closes the matched-twin channel. Full Round-2 privacy across priors needs a protocol design change. The `presentProposal` docstring ("X can't tell from existence, shape or position … whether a zone exists") overstates v0.3.0's guarantee.
+
+**Exploratory common-observer reconstruction (`S-Syn`, `68` multi-issue ZOPA scenarios; no CIs; descriptive only):**
+
+| Observer's information | Trust model | Weight-order reconstruction (`kendall_optimality`, higher = more leakage) | Reservation MAE (lower = more leakage) |
+|---|---|---:|---:|
+| Prior only (no protocol information) | — | `0.8570` | `0.1259` |
+| Agent-Mediate Round-2 view | Operator sees sealed private inputs | `0.8361` | `0.1165` |
+| SAO `B = 100` vs `MirageV145` | No trusted party | `0.8612` | `0.1268` |
+| SAO `B = 100` vs `Boulware` | No trusted party | `0.8729` | `0.0991` |
+| Validated Klein single-text | Sees accept/reject votes only | `0.8838` | `0.1261` |
+| Split-the-difference | Sees sealed offers | `0.8570` | `0.1085` |
+
+All protocols sit close to the prior-only baseline on weight order; Agent-Mediate's view yields no weight-order reconstruction above the prior, but does reduce reservation-estimation error by ~7% relative to the prior (less than Boulware and split-the-difference, more than Klein and MirageV145).
 
 ---
 
-## 3. Stage 2 Results: `S-AgenticPay` Multi-Issue LLM Contract Comparison (`H4`)
+## 3. Stage 2: AgenticPay LLM Comparison (H4)
 
-At Gate 2, the 3-task pilot (`$1.0027` spend) verified `100%` `A1` reproduction of unmodified `AgenticPay` (`OpenAILLM`) and locked `R = 3` (`12 tasks × 3 reps = 36` paired trials per LLM family; total Stage 2 spend `$9.6758` of `$20.00` cap):
+### 3.1 Confirmatory result
 
-| Arm | Model (`temperature = 0.0`) | Trust Model | `GlobalScore` (disc.) | `GlobalScore` (undisc.) | Feasible Deal % | Principal IR Viol. % | Unparseable / Timeout % | Mean Msgs | Mean Tokens | Mean USD |
+Gate 2 locked `R = 3` (`12` tasks × `3` reps = `36` paired trials per model family). Total Stage 2 spend `\$9.6758`.
+
+| Arm | Model (`temperature = 0`) | Trust model | `GlobalScore` (disc.) | Undisc. | Feasible deal % | Principal IR viol. % | Unparseable / timeout % | Msgs | Tokens | USD |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **A2 (Ceiling)** | `exact_numeric` | Operator sees sealed private inputs | **`94.95`** | **`95.91`** | **`100.0%`** | **`0.0%`** | `0.0%` | **`4.0`** | `0` | `\$0.0000` |
-| **A1 (Chat)** | `google/gemini-3.8-flash` | No trusted party | `45.67` | `47.80` | `88.9%` | `0.0%` | `0.0%` | `13.8` | `106,934` | `\$0.1353` |
-| **A3 (Tools)** | `google/gemini-3.8-flash` | Operator sees sealed private inputs (signed mandates) | `42.87` | `44.77` | `58.3%` | **`0.0%`** | `33.3%` | **`7.7`** | **`47,361`** | **`\$0.0882`** |
-| **A1 (Chat)** | `openai/gpt-4.1-mini` | No trusted party | `35.06` | `35.90` | `61.1%` | **`38.9%`** | `0.0%` | `5.8` | `27,769` | `\$0.0118` |
-| **A3 (Tools)** | `openai/gpt-4.1-mini` | Operator sees sealed private inputs (signed mandates) | `-0.31` | `0.00` | `0.0%` | **`0.0%`** | `0.0%` | `6.2` | **`17,073`** | **`\$0.0056`** |
+| **A2 (ceiling; truthful exact translation, no LLM)** | — | Operator sees sealed private inputs | `94.95` | `95.91` | `100.0%` | `0.0%` | `0.0%` | `4.0` | `0` | `\$0` |
+| A1 (direct chat) | `gemini-3.8-flash` | No trusted party | `45.67` | `47.80` | `88.9%` | `0.0%` | `0.0%` | `13.8` | `106,934` | `\$0.1353` |
+| A3 (LLM via Agent-Mediate tools) | `gemini-3.8-flash` | Operator sees sealed private inputs (signed mandates) | `42.87` | `44.77` | `58.3%` | `0.0%` | `33.3%` | `7.7` | `47,361` | `\$0.0882` |
+| A1 (direct chat) | `gpt-4.1-mini` | No trusted party | `35.06` | `35.90` | `61.1%` | **`38.9%`** | `0.0%` | `5.8` | `27,769` | `\$0.0118` |
+| A3 (LLM via Agent-Mediate tools) | `gpt-4.1-mini` | Operator sees sealed private inputs (signed mandates) | `−0.31` | `0.00` | `0.0%` | `0.0%` | `0.0%` | `6.2` | `17,073` | `\$0.0056` |
 
-- **`H4_gemini_3_8_flash` (`Δ = -2.79`, `95% CI [-15.27, +10.28]`, `p_Holm = 0.6151` — Not supported):** On the `24/36` completed HTTP disputes (`21` `PROPOSAL_ACCEPTED` + `3` `UNRESOLVED`), `A3` outperformed `A1` by **`+17.12` points** (`64.39` vs `47.27`, exploratory `p_raw = 0.0079`, averaging **`73.68`** when settled vs `51.72` for `A1`), while reducing tokens by `55.7%` and USD cost by `34.8%`. The `12/36` aborts split into `7` Round-1 reasoning-token overflows under `max_tokens = 2048` and `5` local-server 120s wall-clock sweeps during host sleep/queuing.
-- **`H4_gpt_4_1_mini` (`Δ = -35.37`, `95% CI [-46.22, -24.63]`, `p_Holm = 5.96e-07` — Not supported):** Direct chat (`A1`) closed `100%` of dialogues **but violated principal reservations (`U < 0`) on `38.9%` (`14/36`) of contracts**. Mediated tool-calling with Ed25519 signed mandates (`A3`) reduced walk-away violations to **`0.0%` (`0/36`)**, safely exiting via `Rules v1.5.0`'s `STALLED` rule (`3.1` rounds, `\$0.0056`) when non-reasoning Round-1 declarations failed to overlap.
+| Hypothesis | Mean Δ (A3 − A1) | 95% CI (pair bootstrap, pre-registered) | 95% CI (task-cluster bootstrap, sensitivity) | Tasks with A3 > A1 | `p_Holm` | Result |
+|---|---:|---|---|---:|---:|---|
+| `H4_gemini_3_8_flash` | `−2.79` | `[−15.27, +10.28]` | `[−14.71, +7.99]` | `5/12` | `0.615` | Not supported (tie) |
+| `H4_gpt_4_1_mini` | `−35.37` | `[−46.22, −24.63]` | `[−53.86, −18.23]` | `0/12` | `6.0e-7` | Not supported (A3 worse) |
+
+The 36 pairs are 12 tasks × 3 temperature-0 repetitions, so the task-cluster bootstrap is the more conservative interval; both conclusions are unchanged. Gemini A3 is unstable across repetitions (mean within-task SD `29.1` vs `4.4` for A1).
+
+**gpt-4.1-mini.** Through Agent-Mediate it made **no deals** (`36/36` ended `UNRESOLVED: STALLED` after ~3 rounds). The signed mandates prevented any below-walk-away outcome, but the arm delivered no value. In direct chat it closed every dialogue, and `14/36` agreements were below at least one principal's walk-away.
+
+**A2 is not a competing arm.** It applies truthful, exact numeric translation without an LLM and without strategic behaviour. It shows the headroom between today's LLM translation and the mechanism's ceiling.
+
+### 3.2 Undisclosed harness differences (disclosed here; see `DEVIATIONS.md`)
+
+1. **`max_tokens` asymmetry.** A1 chat calls were uncapped (`max_tokens = None`, AgenticPay default path); A3 tool calls were capped at `max_tokens = 2048`. The cap caused `7` of the `12` Gemini A3 failures (`finish_reason = 'length'` during Round-1 reasoning). This was not pre-registered and was not logged before the run.
+2. **Host-sleep timeouts.** `5` Gemini A3 disputes expired under the unchanged server's 120 s round timeout while the host laptop slept or queued requests. These are harness failures, not model failures. Per `prereg-v1`, they are left in the primary analysis and penalised.
+
+**Post hoc, conditional on completion (not pre-registered; survivorship-biased):** on the `24/36` Gemini A3 disputes that completed without a tool or timeout failure, A3 averaged `64.39` vs `47.27` for A1 on the same task × rep pairs. Because completion is itself an outcome of the arm, this comparison does not estimate a causal effect.
+
+### 3.3 Exploratory re-run: A3′ (Gemini, no `max_tokens` cap)
+
+**Not pre-registered, not part of the Holm family; the confirmatory H4 result above stands.** A3′ repeats Gemini A3 with the only change being uncapped tool calls (matching A1), and the host kept awake. It is paired against the existing confirmatory A1 rows. 36 trials, `\$5.01` (plus a `\$0.39` cost pilot whose rows were lost to a harness write issue; see `DEVIATIONS.md`).
+
+| Arm (`gemini-3.8-flash`) | Trust model | `GlobalScore` | Feasible deal % | IR viol. % | Unparseable / timeout | Msgs | Tokens (reasoning) | USD |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| A1 direct chat (confirmatory) | No trusted party | `45.67` | `88.9%` | `0.0%` | `0/36` | `13.8` | `106,934` (`14,169`) | `\$0.1353` |
+| A3 tools, `max_tokens = 2048` (confirmatory) | Operator sees sealed private inputs | `42.87` | `58.3%` | `0.0%` | `12/36` | `7.7` | `47,361` (`17,144`) | `\$0.0882` |
+| **A3′ tools, uncapped (exploratory)** | Operator sees sealed private inputs | **`62.49`** | `80.6%` | `0.0%` | `1/36` | `9.7` | `60,487` (`30,799`) | `\$0.1393` |
+
+| Exploratory comparison | Mean Δ | 95% CI (pair bootstrap) | 95% CI (task-cluster bootstrap) | Tasks with A3′ > A1 | Wilcoxon `p` (two-sided, unadjusted) |
+|---|---:|---|---|---:|---:|
+| A3′ − A1 | `+16.82` | `[+0.56, +32.53]` | `[−4.65, +40.24]` | `9/12` | `0.077` |
+| A3′ − A3 (effect of removing the cap) | `+19.61` | `[+1.19, +37.15]` | — | — | `0.046` |
+
+**Reading.** Removing the cap eliminated the `finish_reason = 'length'` failures and lifted Gemini's mediated score from a tie to `+16.8` points over direct chat, with `0.0%` walk-away violations and `43%` fewer tokens at about the same cost. The pair bootstrap excludes zero, but the more conservative task-cluster interval and the Wilcoxon test do not. This is a suggestive, exploratory result: the confirmatory tie was substantially driven by the harness asymmetry, and a new pre-registered test is needed before claiming that mediated tool-calling beats direct chat. The one remaining failure was a server round timeout (`INVALID_STATE` after the 120 s round expired) during Round 1. gpt-4.1-mini was not re-run: its A3 failures were stalls, not truncations.
 
 ---
 
-## 4. `a2a-dispute-bench` (`v0.1.0`) Seed Commercial Suite & Limitations
+## 4. `a2a-dispute-bench` `v0.1.0` Seed Suite
 
-On the 15-scenario post-contract commercial seed suite (`scenarios/s_dispute_seed.jsonl`: SLA remediation, partial refund + redelivery, and x402 / ERC-8183 USDC escrow release), `Agent-Mediate v0.3.0` (both `@agent-mediate/core` and live HTTP + `15/15` verified `Ed25519Signature2026` outcomes) achieves **`0.8811–0.9019` ZOPA Nash ratio (`100.0%` ZOPA deal rate, `100.0%` Pareto-optimality, `0.0%` IR violations, `0.0%` no-ZOPA trap false deals)** versus **`0.2639–0.3389` (`33.3–58.3%` ZOPA deal rate)** for `Split-the-Difference`.
+On `15` author-built seed scenarios (`12` with a zone of agreement, `3` no-zone traps; SLA remediation, partial refund + redelivery, x402 / ERC-8183 escrow release):
 
-**Explicit Limitations & Scope Boundaries:**
-1. **Operator Trust Model:** In `v0.3.0`, private declarations are hidden from the counterparty (modulo the quantified `H3` stand-in reflection signal) and committed in hash-chained audit logs, **but the platform operator sees sealed inputs in cleartext** (no TEE or MPC in `v0.3.0`).
-2. **Myerson–Satterthwaite Trade-Off:** No budget-balanced bilateral mechanism can simultaneously guarantee ex-post efficiency, voluntary individual rationality, and dominant-strategy truthfulness under incomplete information (`H1a` / `H5`).
-3. **Domain Scope:** `Rules v1.5.0` targets monotone linear-additive numeric issues (`1..5` issues); unordered categorical or non-monotonic curved utility domains and `> 2`-party disputes are out of scope.
-4. **Actionable Engineering Fixes Identified for Post-Benchmark Releases:** (a) Normalize deficit reflection in `presentProposal` onto `[0, urAtRc]` to close the `H3` stand-in truncation side-channel; (b) enforce walk-away-aligned `determinationBounds` whenever binding determination is enabled (`H1b`); and (c) ship a deterministic client-side SDK/MCP valuation-to-declaration helper so LLM agents attain `A2`-level (`94.95`) translation reliability (`H4`).
+| Adapter | Trust model | Behaviour | ZOPA Nash ratio (95% CI) | ZOPA deal % | Pareto-opt (ZOPA) | IR viol. | Trap false deals | Ed25519-verified |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Oracle-Nash (reference ceiling) | Omniscient | — | `1.0000` | `100%` | `100%` | `0%` | `0%` | — |
+| Agent-Mediate core | Operator sees sealed private inputs | Truthful | `0.8881` (`[0.793, 0.965]`) | `100%` | `75%` | `0%` | `0%` | — |
+| Agent-Mediate HTTP | Operator sees sealed private inputs | Truthful | `0.8811` | `100%` | `75%` | `0%` | `0%` | `15/15` |
+| Agent-Mediate core, symmetric shading `m = 0.20` | Operator sees sealed private inputs | Shaded | `0.9019` | `100%` | `75%` | `0%` | `0%` | — |
+| Agent-Mediate core, bounded determination | Operator sees sealed private inputs | Truthful | `0.9019` | `100%` | `75%` | `0%` | `0%` | — |
+| Split-the-difference | Sees sealed offers | Truthful offers | `0.3389` | `58.3%` | `25%` | `0%` | `0%` | — |
+| Split-the-difference, shading `0.20` | Sees sealed offers | Shaded | `0.2639` | `33.3%` | `25%` | `0%` | `0%` | — |
+
+**Caveats.** The scenarios were written by the Agent-Mediate author and are scored on the Nash objective Agent-Mediate optimizes; `n = 15`; the only non-reference baseline is split-the-difference; Agent-Mediate entries are author-submitted reference entries, not equilibrium play. The suite is a starting point for third-party adapters, not evidence of superiority.
+
+---
+
+## 5. Limitations
+
+1. **Operator trust model.** Private declarations are hidden from the counterparty (subject to the H3 leak) and committed in hash-chained audit logs, but the v0.3.0 operator sees sealed inputs in cleartext (no TEE/MPC).
+2. **Myerson–Satterthwaite.** No budget-balanced bilateral mechanism guarantees ex-post efficiency, voluntary individual rationality and truthful incentives together; H1a/H5 measure that cost for Agent-Mediate's voluntary mode.
+3. **Strategy-space truncation.** Equilibria at the edge of the shading grid (§2.3).
+4. **Domain scope.** Monotone linear-additive numeric issues (1–5 issues), two parties. Categorical, non-monotone and multi-party disputes are out of scope.
+5. **Stage 2 scale.** 12 tasks, two models, temperature 0, one prompt version; the `max_tokens` asymmetry and host-sleep timeouts (§3.2).
+6. **Seed suite** is author-built and small (§4).
+
+## 6. Engineering hypotheses for post-benchmark releases (untested)
+
+1. **H3:** (a) short term, linearly rescale the shortfall onto the zone-width range in `presentProposal` (passes the matched-twin criterion in the ablation); (b) longer term, Round-2 shown terms that do not depend on the counterparty's walk-away, with a separate reveal/settlement step (the only ablation variant that also passed the unpaired robustness check). Either change must be re-tested under a new pre-registration.
+2. **H1b:** default `determinationBounds` to declared walk-aways whenever `determinationConsent: true` (the bounded arm had `0.0%` violations in every suite).
+3. **H4:** a deterministic client-side helper that converts linear valuations into declarations, so LLMs do not normalize weights in a single tool call. Whether this lets LLM agents approach the A2 ceiling is an open question for a future pre-registered test.
+
+## 7. Errata (vs. 18 December draft)
+
+The 18 December draft contained numbers that did not match the machine-generated results. All have been corrected above:
+- §2.2 table: Klein single-text (`0.8180 / 98.8% / 800` → `0.6699 / 89.4% / 142.0`), AM-Honest (`0.9737` → `0.9656`; `S-ANL 0.9427` → `0.9502`), ANL budgets' deal rates and message counts (the draft's message column mixed steps and messages), AM-Eq-Voluntary `S-ANL` (`0.5621` → `0.7461`), split-the-difference (`0.4859` → `0.3308`; `S-ANL 0.7712` → `0.5872`), AM determination message counts.
+- H1a: the draft's annotation "one-directional; two-sided `0.068`" was wrong; `p_raw = 0.998` is the pre-registered two-sided Wilcoxon p.
+- H5 bounded-determination deal loss `21.2%` → `23.5%`.
+- H3 unpaired AUCs (`0.8699 / 0.9132` → `0.7907 / 0.8340`); ΔAUC was correct. The draft named the clamp as the cause; the ablation (§2.4) shows the cause is the range mismatch. The draft's proposed linear renormalization passes the matched-twin criterion but not the unpaired robustness check.
+- Common-observer comparison now includes the prior-only baseline; "leaked the least" is withdrawn.
+- Seed suite: Pareto-optimality `100%` → `75%` on ZOPA scenarios.
+- Gate 0 test count `28` → `23`.
+- CaSiNo integrative count: `prereg-v1` text says `779` / `251`; the hash-locked frozen data and all analyses use `773` / `257` (`DEVIATIONS.md`).
+
+## 8. Result files
+
+- Stage 1: `a2a-dispute-bench/results/stage1/stage1_gated_report.json`; `agent-mediate-anac-bench/results/stage1/{STAGE1_RESULTS.md, am_egta.json, sao_and_baselines.json, leakage_h3.json}`
+- H3 ablation: `agent-mediate-anac-bench/results/exploratory/h3_ablation_results.json`
+- Stage 2: `a2a-dispute-bench/results/stage2/stage2_gated_report.json`; `agent-mediate-agenticpay-bench/results/stage2/full_trials.jsonl`
+- A3′: `agent-mediate-agenticpay-bench/results/stage2_exploratory/{a3_uncapped_trials.jsonl, a3_uncapped_summary.json}`
+- Seed suite: `a2a-dispute-bench/leaderboard/leaderboard.v1.json`, `results/stage3a/dispute_seed_runs.jsonl`
