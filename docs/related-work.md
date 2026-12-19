@@ -76,3 +76,38 @@ Recent 2025–2026 benchmarks evaluate **conversational LLM mediators** managing
 ## 6. Agent-to-Agent (A2A) Protocol Security Benchmarks
 
 - **A2ASecBench** — Tianhao Li, Chuangxin Chu, Yujia Zheng, Bohan Zhang, Neil Zhenqiang Gong & Chaowei Xiao, *"A2ASecBench: A Protocol-Aware Security Benchmark for Agent-to-Agent Multi-Agent Systems"*, ICLR 2026 (OpenReview forum `LfdFnakqGJ`, repo `safo-lab/A2ASecBench`; *details verified via secondary ICLR/GitHub summary as the direct OpenReview API endpoint returned a bot challenge*): evaluates six protocol-layer security attacks (AgentCard Spoofing, Capability Cloaking, Cycle Overflow, Half-Open Task Flooding, Agent-Side Request Forgery, Artifact-Triggered Script Injection) rather than economic dispute settlement.
+
+
+---
+
+## 7. Abbreviations
+
+| Abbreviation | Full Term |
+|---|---|
+| **A2A** | Agent-to-Agent. |
+| **AAMAS** | International Conference on Autonomous Agents and Multiagent Systems. |
+| **ACL / EMNLP / NAACL-HLT** | Association for Computational Linguistics / Empirical Methods in Natural Language Processing / North American Chapter of the ACL — Human Language Technologies. |
+| **AGPL-3.0 / CC-BY-4.0 / MIT** | GNU Affero General Public Licence v3.0 / Creative Commons Attribution 4.0 / Massachusetts Institute of Technology Licence. |
+| **AI / LLM** | Artificial Intelligence / Large Language Model. |
+| **AM** | Agent-Mediate (`AM-Eq-Voluntary`, `AM-Eq-Determination`). |
+| **ANAC / ANL** | Automated Negotiating Agents Competition / Automated Negotiation League. |
+| **AP2 / x402** | Agent Payments Protocol 2 / HTTP `402 Payment Required` open agent-payment protocol. |
+| **API / SDK** | Application Programming Interface / Software Development Kit. |
+| **AUROC** | Area Under the Receiver Operating Characteristic Curve. |
+| **CaSiNo** | Campsite Negotiation dialogue corpus (Chawla et al., NAACL-HLT 2021). |
+| **CPU** | Central Processing Unit. |
+| **FOA** | Final-Offer Arbitration (Farber, 1980). |
+| **GLEE** | Game-theoretic Language-based Economic Environments. |
+| **H5** | Descriptive hypothesis measuring equilibrium deal-loss rate under strategic shading. |
+| **HAI** | Human Assisted Intelligence (`MediationBench` composite score). |
+| **IAB / NeurIPS** | Interpreting Agent Behavior Workshop / Conference on Neural Information Processing Systems. |
+| **ICLR** | International Conference on Learning Representations. |
+| **IR** | Individual Rationality (respecting a principal's walk-away reservation value). |
+| **MAD** | Mediation Agreement Distance (`ProMediConv` evaluation metric). |
+| **NegMAS** | Negotiations Multi-Agent System (Python negotiation library). |
+| **PACT** | Emergent Institutions in Long-Horizon Multi-Agent Coding Systems (ICLR 2027 submission). |
+| **PDF / XML** | Portable Document Format / Extensible Markup Language. |
+| **pp.** | Pages (bibliographic citation range). |
+| **SAIL** | Secure AI Lab (authors of `SAIL-Research-Lab/AgenticPay`). |
+| **SAO** | Simultaneous Alternating-Offers protocol (`SAOMechanism`). |
+| **TERMS-Bench** | Diagnosing LLM Negotiation Agents Beyond Deal Rate (Zhang et al., 2026). |

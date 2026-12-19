@@ -62,3 +62,18 @@ Agent-Mediate requires an on-grid per-issue `walkaway` package $W$, whereas NegM
 | **NegMAS (`S-Syn`, `S-ANL`)** | Enumerated integer grids `0..N_i` with opposing linear `TableFun` shares (`< 1e-12` equivalent to `LinearAdditiveUtilityFunction`). `S-ANL` pairs `15` `anl2024.zerosum_pie_scenarios` (`seeds 101..115`) with `15` multi-pie monotonic linear divisions (`seeds 116..130`). | Unordered categorical `TableFun` domains, curved 1D non-linear `TableFun` pies (where $u_1(x) + u_2(x) \ne 1$ on a single axis), and ANL 2025 sequential multi-deal trees are out of scope for linear-additive `Rules v1.5.0`. |
 | **CaSiNo (`S-CaSiNo`)** | `food`, `water`, `firewood` $\in \{0, 1, 2, 3\}$ (`claimant` = `mturk_agent_1`, `prefers: "higher"`), slopes `{5, 4, 3}` / `{-5, -4, -3}`, `walkaway = 5` pts. | Integrative (`30` profiles / `773` dialogues) and identical-priority distributive (`6` profiles / `257` dialogues) reported separately. |
 | **AgenticPay (Stage 2)** | Bilateral `text_only/` tasks: `price` (bounded onto exact step grid) + opposing linear `continuous_terms` + opposing binary `discrete_terms`. | (1) **`user_product_preference`** (photo-match assessment label) is fixed to the ground-truth listing value. (2) **Privacy guard:** public `Issue("price")` `min`/`max`/`step` must be derived strictly from public listing/domain metadata (never from private `buyer_max_price` or `seller_min_price`, which enter only each party's private `Mandate` and `walkaway`). |
+
+
+---
+
+## 6. Abbreviations
+
+| Abbreviation | Full Term |
+|---|---|
+| **ANL** | Automated Negotiation League (ANAC). |
+| **CaSiNo** | Campsite Negotiation human bargaining corpus (NAACL-HLT 2021). |
+| **IR** | Individual Rationality (respecting a party's walk-away reservation utility `r`). |
+| **MAUT** | Multi-Attribute Utility Theory (weighted linear dollar utility model used in AgenticPay). |
+| **NegMAS** | Negotiations Multi-Agent System (Python negotiation library). |
+| **pts** | Points (CaSiNo discrete score units, `0–36` per party). |
+| **S-Syn / S-ANL / S-CaSiNo** | Frozen benchmark scenario suites (synthetic 1–5 issue, divide-the-pie, and CaSiNo). |

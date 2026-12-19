@@ -122,3 +122,33 @@
 | `validated_klein_single_text` | Sees accept/reject votes only | `0.8838` | `0.1261` |
 | `split_the_difference` | Sees sealed offers | `0.8570` | `0.1085` |
 | `agent_mediate_round2_pre_settlement_view` | Operator sees sealed private inputs; counterparty sees PartyView only | `0.8361` | `0.1165` |
+
+
+*(Update 2026-12-19: see `agent-mediate-anac-bench/results/exploratory/h3_ablation_results.json` and `docs/benchmark_report.md` §2.4 for the follow-up H3 ablation showing the range mismatch — not the clamp alone — drives the matched-twin signal.)*
+
+---
+
+## 7. Abbreviations
+
+| Abbreviation | Full Term |
+|---|---|
+| **AM** | Agent-Mediate (`@agent-mediate/core@0.3.0` / `agent-mediate==0.3.0`, `Rules v1.5.0`). |
+| **ANAC / ANL** | Automated Negotiating Agents Competition / Automated Negotiation League. |
+| **AUC** | Area Under the Receiver Operating Characteristic Curve (`ΔAUC` = marginal change). |
+| **B** | SAO maximum negotiation step budget (`B ∈ {10, 20, 100, 200, 500}`). |
+| **CaSiNo** | Campsite Negotiation human bargaining corpus (NAACL 2021). |
+| **CI / CV** | Confidence Interval (95% bootstrap) / Cross-Validation (`5-Fold CV`). |
+| **CPU** | Central Processing Unit. |
+| **Ed25519** | Edwards-curve Digital Signature Algorithm (`Ed25519Signature2026`). |
+| **GBDT / LR** | Gradient-Boosted Decision Trees (`HistGradientBoostingClassifier`) / L2 Logistic Regression. |
+| **H1a, H1b, H2, H3, H5** | Pre-registered Stage 1 hypotheses (`H1a–H3` confirmatory; `H5` descriptive shading deal loss). |
+| **HTTP / PyPI / XML** | Hypertext Transfer Protocol / Python Package Index / Extensible Markup Language (`JUnit`). |
+| **IR** | Individual Rationality (respecting a party's walk-away reservation utility `r`). |
+| **IUT** | Intersection–Union Test (`p = max(p_Pareto, p_points)`). |
+| **MAE** | Mean Absolute Error. |
+| **NegMAS** | Negotiations Multi-Agent System (Python negotiation library). |
+| **pp / pts** | Percentage points / CaSiNo score points (`0–36` per party). |
+| **S-Syn / S-ANL / S-CaSiNo** | Frozen Stage 1 scenario suites (synthetic 1–5 issue, divide-the-pie, and CaSiNo). |
+| **SAO** | Simultaneous Alternating-Offers protocol. |
+| **SHA-256** | Secure Hash Algorithm 256-bit digest. |
+| **ZOPA** | Zone of Possible Agreement. |

@@ -17,3 +17,20 @@ Every methodological deviation from pre-registration (`prereg-v1`) or prior inte
 ### 2. Manuscript correction (2026-12-19): `docs/benchmark_report.md` draft v2.1
 - The 18 December draft contained numbers that did not match the machine-generated result files (§2.2 cross-mechanism table, H1a p-value annotation, H5 bounded deal loss, H3 unpaired AUCs, seed-suite Pareto rate, Gate 0 test count). Draft v2/v2.1 regenerates every number from the result files, lists each correction in §7 Errata, includes all pre-registered co-reports (replicator attractor, symmetric equilibrium, out-of-roster ANL `ε`-regret, and top single ANL finalist self-play), corrects the `agent-mediate-core-v0.3.0-det-walkaway-bounded` behaviour label (`m = 0.20` shaded + `half_debluff`), and confirms that both `A1` and `A3` in confirmatory Stage 2 used `max_tokens = 2048` per call. No analysis code or confirmatory result artifact changed.
 - Draft v2.1 also includes two clearly labelled exploratory addenda run after `prereg-v1`: the H3 `presentProposal` ablation (`agent-mediate-anac-bench/scripts/run_h3_ablation.py`) and the Stage 2 A3′ per-call uncapped ablation (`agent-mediate-agenticpay-bench/scripts/run_exploratory_a3_uncapped.py`).
+
+
+---
+
+## Abbreviations
+
+| Abbreviation | Full Term |
+|---|---|
+| **A1 / A3 / A3′** | Stage 2 experimental arms: native LLM chat (`A1`), mediated LLM tools at `2,048` tokens/call (`A3`), and exploratory uncapped per-call ablation (`A3′`). |
+| **ANL** | Automated Negotiation League (ANAC). |
+| **AUC** | Area Under the Receiver Operating Characteristic Curve (`ΔAUC` = marginal change). |
+| **CaSiNo** | Campsite Negotiation human bargaining corpus (NAACL 2021). |
+| **CI** | Confidence Interval (95% bootstrap). |
+| **H1a, H2, H3, H5** | Pre-registered benchmark hypotheses (`H1a`, `H2`, `H3` confirmatory; `H5` descriptive shading deal loss). |
+| **IR** | Individual Rationality (respecting a principal's walk-away reservation utility). |
+| **S-Syn / S-ANL / S-CaSiNo** | Frozen benchmark scenario suites (synthetic 1–5 issue, divide-the-pie, and CaSiNo). |
+| **ZOPA** | Zone of Possible Agreement. |
