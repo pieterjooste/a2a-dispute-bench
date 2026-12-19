@@ -3,7 +3,7 @@ title: "a2a-dispute-bench: Open Benchmark & Exact Discrete Scorer for Bilateral 
 message: "If you use a2a-dispute-bench or its pre-registered evaluation harness in your research, please cite this software release."
 type: software
 version: "0.1.0"
-date-released: "2026-12-18"
+date-released: "2026-12-19"
 license: Apache-2.0
 authors:
   - family-names: Jooste

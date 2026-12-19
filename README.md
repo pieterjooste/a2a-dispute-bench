@@ -18,7 +18,7 @@ To keep the public A2A dispute benchmark strictly permissive (`Apache-2.0` / `CC
 | Repository | Licence | Scope |
 |---|---|---|
 | **`a2a-dispute-bench`** *(this repo)* | **Apache-2.0** (code) / **CC-BY-4.0** (data) | `scenario/v1` JSON (JavaScript Object Notation) Schema, frozen Stage 1 suites (`S-Syn`, `S-ANL`, `S-CaSiNo`, `S-H3`), commercial A2A dispute seed suite (`S-Dispute`), exact discrete on-grid scorer, anti-decision-gap binding gate verifier, `ArbiterAdapter` interface, Agent-Mediate (Core + HTTP [Hypertext Transfer Protocol] / Ed25519) & Split-the-Difference adapters, and leaderboard (`leaderboard/leaderboard.v1.json`) |
-| **`agent-mediate-anac-bench`** | **AGPL-3.0-or-later** (GNU Affero General Public Licence v3.0) | Stage 1 ANL (Automated Negotiation League) 2026 SAO (Simultaneous Alternating-Offers) finalists + NegMAS (Negotiations Multi-Agent System) tournament (`negmas==0.18.0`, `anl==0.1.13`; runtime `--no-deps` `anl-agents`), validated Klein single-text mediator, ex-ante EGTA (Empirical Game-Theoretic Analysis) equilibrium solver (`H1a`, `H1b`, `H2`, `H5`), and `H3` matched-twin `PartyView` leakage evaluation |
+| **`agent-mediate-anac-bench`** | **AGPL-3.0-or-later** (GNU Affero General Public Licence v3.0) | Stage 1 ANL (Automated Negotiation League) 2026 SAO (Stacked Alternating-Offers) finalists + NegMAS (Negotiations Managed by Agent Simulations) tournament (`negmas==0.18.0`, `anl==0.1.13`; runtime `--no-deps` `anl-agents`), validated Klein single-text mediator, ex-ante EGTA (Empirical Game-Theoretic Analysis) equilibrium solver (`H1a`, `H1b`, `H2`, `H5`), and `H3` matched-twin `PartyView` leakage evaluation |
 | **`agent-mediate-agenticpay-bench`** | **MIT** (Massachusetts Institute of Technology Licence) | Stage 2 NeurIPS 2026 `AgenticPay` bilateral multi-issue contract comparison (`A1` direct LLM [Large Language Model] chat vs `A3` mediated LLM tools vs `A2` exact numeric ceiling across `google/gemini-3.8-flash` and `openai/gpt-4.1-mini`) and held upstream `AgentMediateEnv(BaseEnv)` adapter |
 
 ---
@@ -83,9 +83,9 @@ uv sync --extra dev
 | **HTTP / JSON / PyPI** | Hypertext Transfer Protocol / JavaScript Object Notation / Python Package Index. |
 | **IR** | Individual Rationality (respecting a principal's walk-away reservation utility). |
 | **LLM** | Large Language Model. |
-| **NegMAS** | Negotiations Multi-Agent System (Python negotiation library). |
+| **NegMAS** | Negotiations Managed by Agent Simulations (Python negotiation library). |
 | **S-Syn / S-ANL / S-CaSiNo / S-H3 / S-Dispute** | Benchmark scenario suites (synthetic 1–5 issue, divide-the-pie, CaSiNo, H3 privacy twins, and commercial A2A seed disputes). |
-| **SAO** | Simultaneous Alternating-Offers protocol. |
+| **SAO** | Stacked Alternating-Offers protocol (`SAOMechanism`). |
 | **SLA** | Service-Level Agreement. |
 | **USDC** | USD Coin (US-dollar stablecoin). |
 | **x402** | HTTP `402 Payment Required` open agent-payment protocol. |

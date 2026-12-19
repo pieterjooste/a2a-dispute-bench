@@ -146,9 +146,9 @@
 | **IR** | Individual Rationality (respecting a party's walk-away reservation utility `r`). |
 | **IUT** | Intersection–Union Test (`p = max(p_Pareto, p_points)`). |
 | **MAE** | Mean Absolute Error. |
-| **NegMAS** | Negotiations Multi-Agent System (Python negotiation library). |
+| **NegMAS** | Negotiations Managed by Agent Simulations (Python negotiation library). |
 | **pp / pts** | Percentage points / CaSiNo score points (`0–36` per party). |
 | **S-Syn / S-ANL / S-CaSiNo** | Frozen Stage 1 scenario suites (synthetic 1–5 issue, divide-the-pie, and CaSiNo). |
-| **SAO** | Simultaneous Alternating-Offers protocol. |
+| **SAO** | Stacked Alternating-Offers protocol (`SAOMechanism`). |
 | **SHA-256** | Secure Hash Algorithm 256-bit digest. |
 | **ZOPA** | Zone of Possible Agreement. |

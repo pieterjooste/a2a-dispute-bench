@@ -68,7 +68,7 @@ Recent 2025–2026 benchmarks evaluate **conversational LLM mediators** managing
 - **ProMediate** — Ziyi Liu, Bahar Sarrafzadeh, Pei Zhou, Longqi Yang, Jieyu Zhao & Ashish Sharma (`arXiv:2510.25224v3`, primary arXiv abstract): proactive socio-cognitive AI mediator testbed in multi-topic, multi-party dialogue (`+3.6` percentage points consensus change on `ProMediate-Hard`).
 - **AgentMediation** — Junjie Chen, Haitao Li, Minghao Qin, Yujia Zhou, Yanxue Ren, Wuyue Wang, Yiqun Liu, Yueyue Wu & Qingyao Ai, *"Simulating Dispute Mediation with LLM-Based Agents for Legal Research"* (`arXiv:2509.06586v2`, primary arXiv abstract): LLM simulation of civil dispute mediation studying group polarization and surface-level consensus.
 - **SoCRATES** — Taewon Yun, Hyeonseong Park, Jeonghwan Choi, Hayoon Park, Yeeun Choi & Hwanjun Song (`arXiv:2606.05563v1`, primary arXiv abstract): proactive LLM mediation across `8` conflict domains and `5` socio-cognitive axes (`0.82` human-expert alignment; strongest of `8` frontier LLMs closes `~1/3` of the unmediated consensus gap).
-- **ProMediConv** — Zesheng Wei, Mengfan Li, Wenhao Liu, Yixin Zhang, Zilei Wang & Yang Deng (`arXiv:2609.11101v1`, primary arXiv abstract: `972` real-world legal mediation cases, `11` mediation strategies, `4` party behavior states, MAD metric; *Findings of EMNLP 2026* venue appearance noted via secondary ACL/search summary).
+- **ProMediConv** — Zesheng Wei, Mengfan Li, Wenhao Liu, Yixin Zhang, Zilei Wang & Yang Deng (`arXiv:2609.11101v1`, primary arXiv abstract: `972` real-world legal mediation cases, `11` mediation strategies, `4` party behavior states, MAD [Mean Attribute Difference] metric; *Findings of EMNLP 2026* venue appearance noted via secondary ACL/search summary).
 - **MediationBench** — Human Assisted Intelligence / HAI.AI (`mediationbench.com`; *all details — `62` development scenarios with unmediated controls and `0–100` composite HAI Score — are from a secondary project-site summary rather than a peer-reviewed preprint*).
 
 ---
@@ -91,23 +91,23 @@ Recent 2025–2026 benchmarks evaluate **conversational LLM mediators** managing
 | **AI / LLM** | Artificial Intelligence / Large Language Model. |
 | **AM** | Agent-Mediate (`AM-Eq-Voluntary`, `AM-Eq-Determination`). |
 | **ANAC / ANL** | Automated Negotiating Agents Competition / Automated Negotiation League. |
-| **AP2 / x402** | Agent Payments Protocol 2 / HTTP `402 Payment Required` open agent-payment protocol. |
+| **AP2 / x402** | Agent Payments Protocol / HTTP `402 Payment Required` open agent-payment protocol. |
 | **API / SDK** | Application Programming Interface / Software Development Kit. |
 | **AUROC** | Area Under the Receiver Operating Characteristic Curve. |
 | **CaSiNo** | Campsite Negotiation dialogue corpus (Chawla et al., NAACL-HLT 2021). |
 | **CPU** | Central Processing Unit. |
 | **FOA** | Final-Offer Arbitration (Farber, 1980). |
-| **GLEE** | Game-theoretic Language-based Economic Environments. |
+| **GLEE** | Framework and Benchmark for Language-based Economic Environments (Shapira et al., 2024). |
 | **H5** | Descriptive hypothesis measuring equilibrium deal-loss rate under strategic shading. |
 | **HAI** | Human Assisted Intelligence (`MediationBench` composite score). |
 | **IAB / NeurIPS** | Interpreting Agent Behavior Workshop / Conference on Neural Information Processing Systems. |
 | **ICLR** | International Conference on Learning Representations. |
 | **IR** | Individual Rationality (respecting a principal's walk-away reservation value). |
-| **MAD** | Mediation Agreement Distance (`ProMediConv` evaluation metric). |
-| **NegMAS** | Negotiations Multi-Agent System (Python negotiation library). |
+| **MAD** | Mean Attribute Difference (`ProMediConv` evaluation metric). |
+| **NegMAS** | Negotiations Managed by Agent Simulations (Python negotiation library). |
 | **PACT** | Emergent Institutions in Long-Horizon Multi-Agent Coding Systems (ICLR 2027 submission). |
 | **PDF / XML** | Portable Document Format / Extensible Markup Language. |
 | **pp.** | Pages (bibliographic citation range). |
-| **SAIL** | Secure AI Lab (authors of `SAIL-Research-Lab/AgenticPay`). |
-| **SAO** | Simultaneous Alternating-Offers protocol (`SAOMechanism`). |
-| **TERMS-Bench** | Diagnosing LLM Negotiation Agents Beyond Deal Rate (Zhang et al., 2026). |
+| **SAIL-Research-Lab** | Upstream GitHub organization hosting `AgenticPay` (`SAIL-Research-Lab/AgenticPay`). |
+| **SAO** | Stacked Alternating-Offers protocol (`SAOMechanism`). |
+| **TERMS-Bench** | Testbed for Economic Reasoning in Multi-turn Strategy (Zhang et al., 2026). |

@@ -74,6 +74,6 @@ Agent-Mediate requires an on-grid per-issue `walkaway` package $W$, whereas NegM
 | **CaSiNo** | Campsite Negotiation human bargaining corpus (NAACL-HLT 2021). |
 | **IR** | Individual Rationality (respecting a party's walk-away reservation utility `r`). |
 | **MAUT** | Multi-Attribute Utility Theory (weighted linear dollar utility model used in AgenticPay). |
-| **NegMAS** | Negotiations Multi-Agent System (Python negotiation library). |
+| **NegMAS** | Negotiations Managed by Agent Simulations (Python negotiation library). |
 | **pts** | Points (CaSiNo discrete score units, `0–36` per party). |
 | **S-Syn / S-ANL / S-CaSiNo** | Frozen benchmark scenario suites (synthetic 1–5 issue, divide-the-pie, and CaSiNo). |

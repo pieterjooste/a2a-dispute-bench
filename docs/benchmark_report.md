@@ -1,7 +1,7 @@
 # Pre-Registered External Benchmarking of Blind-Assisted Agent Mediation (`prereg-v1`) and the `a2a-dispute-bench` Commercial Dispute Suite
 
 - **Author:** Pieter Jooste (research and engineering execution assisted by Claude Opus 5.5, Gemini Neon, and Gemini Carbon on Google Antigravity)
-- **Version:** Draft v2.2, 19 December 2026 (supersedes the 18 December draft; see §7 Errata)
+- **Version:** Draft v2.3, 19 December 2026 (supersedes the 18 December draft; see §7 Errata)
 - **System under test (frozen, read-only):** `@agent-mediate/core@0.3.0` (npm) / `agent-mediate==0.3.0` (PyPI, Python Package Index), `RULES_VERSION = "1.5.0"`, `RULES_HASH = d3d37841145623dc215cbfff36e18916d92e0c8d0fb40c69d233a66cc105cff5`
 - **Immutable pre-registration (`prereg-v1`):**
   - `a2a-dispute-bench`: `5305f62c9f83cf2e4c005cf62eb3e92d077b08f7` (`docs/preregistration.md` SHA-256 `4e3d2eba95af6fcf42d8a15578590473bfea1e4056ac6b044adc07207a089bf5`; `scenarios/MANIFEST.sha256` SHA-256 `71eb6b8cf112004bef44a8650e1133d6392f51fd27c4b7611aa51aeef811f1b9`)
@@ -21,7 +21,7 @@
 
 ## Abstract
 
-As autonomous AI (Artificial Intelligence) agents enter binding commercial workflows — API (Application Programming Interface) SLAs (Service-Level Agreements), automated data deliverables, and x402 / ERC-8183 milestone escrows — post-contract disputes need resolution mechanisms that respect each principal's walk-away mandate without exposing private valuations to the counterparty. We report a pre-registered, code-gated evaluation (`prereg-v1`) of **Agent-Mediate `v0.3.0` (`Rules v1.5.0`)** against four external benchmarks: (1) ANL (Automated Negotiation League) 2026 SAO (Simultaneous Alternating-Offers) finalists, analysed as an empirical deployment game; (2) a validated Klein-style single-text mediator (built after we identified three bugs in `negmas.st.HillClimbingSTMechanism`, since confirmed and fixed upstream by the NegMAS maintainer); (3) `1,030` human negotiations from **CaSiNo** (Campsite Negotiation corpus, NAACL [North American Chapter of the Association for Computational Linguistics] 2021); and (4) `12` multi-issue contract tasks from **AgenticPay** (NeurIPS [Conference on Neural Information Processing Systems] 2026) across two LLM (Large Language Model) families (`google/gemini-3.8-flash` and `openai/gpt-4.1-mini`).
+As autonomous AI (Artificial Intelligence) agents enter binding commercial workflows — API (Application Programming Interface) SLAs (Service-Level Agreements), automated data deliverables, and x402 / ERC-8183 milestone escrows — post-contract disputes need resolution mechanisms that respect each principal's walk-away mandate without exposing private valuations to the counterparty. We report a pre-registered, code-gated evaluation (`prereg-v1`) of **Agent-Mediate `v0.3.0` (`Rules v1.5.0`)** against four external benchmarks: (1) ANL (Automated Negotiation League) 2026 SAO (Stacked Alternating-Offers) finalists, analysed as an empirical deployment game; (2) a validated Klein-style single-text mediator (built after we identified three bugs in `negmas.st.HillClimbingSTMechanism`, since confirmed and fixed upstream by the NegMAS maintainer); (3) `1,030` human negotiations from **CaSiNo** (Campsite Negotiation corpus, NAACL [North American Chapter of the Association for Computational Linguistics] 2021); and (4) `12` multi-issue contract tasks from **AgenticPay** (NeurIPS [Conference on Neural Information Processing Systems] 2026) across two LLM (Large Language Model) families (`google/gemini-3.8-flash` and `openai/gpt-4.1-mini`).
 
 We pre-registered **five confirmatory hypotheses tested as six Holm–Bonferroni-corrected comparisons** (`H4` is tested once per LLM family), plus one descriptive measure (`H5`). **One comparison is supported; five are not:**
 
@@ -53,7 +53,7 @@ We also release **`a2a-dispute-bench` `v0.1.0`** (Apache-2.0 code / CC-BY-4.0 [C
 | **Ed25519 / Ed25519Signature2026** | Edwards-curve Digital Signature Algorithm (cryptographic signature format used on Agent-Mediate mandates and outcomes). |
 | **EGTA** | Empirical Game-Theoretic Analysis (solving equilibrium strategy profiles from simulated payoff matrices). |
 | **ERC-8183** | Ethereum Request for Comments 8183 (milestone-based agent job and escrow standard). |
-| **GLEE** | Game-theoretic Language-based Economic Environments (NeurIPS 2026 workshop benchmark paper citing the "decision gap"). |
+| **GLEE** | Framework and Benchmark for Language-based Economic Environments (Shapira et al., 2024; NeurIPS 2026 workshop follow-up citing the "decision gap"). |
 | **H1a, H1b, H2, H3, H4, H5** | Pre-registered hypotheses: `H1a` voluntary vs ANL; `H1b` determination vs ANL; `H2` integrative CaSiNo vs humans; `H3` Round-2 matched-twin privacy; `H4` AgenticPay LLM comparison; `H5` descriptive shading deal-loss rate. |
 | **HTTP** | Hypertext Transfer Protocol. |
 | **IR** | Individual Rationality (a deal is IR-valid iff neither party settles worse than its true walk-away reservation utility `r`). |
@@ -66,13 +66,13 @@ We also release **`a2a-dispute-bench` `v0.1.0`** (Apache-2.0 code / CC-BY-4.0 [C
 | **MAE** | Mean Absolute Error (used for reservation-value reconstruction error; lower = more leakage). |
 | **MPC / TEE** | Multi-Party Computation / Trusted Execution Environment (cryptographic or hardware confidential compute; not yet present in `v0.3.0`). |
 | **NAACL / NeurIPS** | North American Chapter of the Association for Computational Linguistics / Conference on Neural Information Processing Systems. |
-| **NegMAS** | Negotiations Multi-Agent System (Python negotiation framework maintained by Dr. Yasser Mohammad). |
+| **NegMAS** | Negotiations Managed by Agent Simulations (Python negotiation framework maintained by Dr. Yasser Mohammad). |
 | **npm / PyPI** | Node Package Manager / Python Package Index. |
 | **p_raw / p_Holm** | Unadjusted two-sided p-value / Holm–Bonferroni family-wise error-adjusted p-value (`α = 0.05`). |
 | **pp** | Percentage points (arithmetic difference between two percentages). |
 | **R** | Number of repetitions per task in Stage 2 (`R = 3`, locked cost-blind at Gate 2). |
 | **S-Syn / S-ANL / S-CaSiNo / S-H3 / S-Dispute** | Benchmark scenario suites: `S-Syn` (100 synthetic 1–5 issue domains), `S-ANL` (30 divide-the-pie domains), `S-CaSiNo` (36 CaSiNo priority profiles), `S-H3` (1,000 matched-twin pairs + 1,000 unpaired), `S-Dispute` (15 commercial A2A seed disputes). |
-| **SAO** | Simultaneous Alternating-Offers protocol (unmediated back-and-forth offer exchange). |
+| **SAO** | Stacked Alternating-Offers protocol (`SAOMechanism`; unmediated sequential offer exchange). |
 | **SD** | Standard Deviation. |
 | **SHA-256** | Secure Hash Algorithm 256-bit (cryptographic file-integrity digest). |
 | **SLA** | Service-Level Agreement. |
@@ -224,7 +224,7 @@ Gate 2 locked `R = 3` (`12` tasks × `3` repetitions = `36` paired trials per mo
 | `H4_gemini_3_8_flash` | `−2.79` | `[−15.27, +10.28]` | `[−14.71, +7.99]` | `5/12` | `0.615` | Not supported (tie) |
 | `H4_gpt_4_1_mini` | `−35.37` | `[−46.22, −24.63]` | `[−53.86, −18.23]` | `0/12` | `6.0e-7` | Not supported (`A3` worse) |
 
-Because the 36 pairs are 12 tasks × 3 temperature-0 repetitions, the task-cluster bootstrap is the more conservative interval; both conclusions are unchanged. Gemini `A3` is unstable across repetitions (mean within-task SD [Standard Deviation] `29.1` vs `4.4` for `A1`).
+Because the 36 pairs are 12 tasks × 3 temperature-0 repetitions, the task-cluster bootstrap is the more conservative interval; both conclusions are unchanged. Gemini `A3` is unstable across repetitions (mean within-task sample SD [Standard Deviation, `ddof = 1`] `35.7` vs `5.4` for `A1`; population SD [`ddof = 0`] `29.1` vs `4.4`).
 
 - **`gpt-4.1-mini`:** Through Agent-Mediate it reached **no deals** (`36/36` ended `UNRESOLVED: STALLED` after `~3.1` rounds). The signed mandates prevented any below-walk-away outcome, but the arm delivered no commercial value. In direct chat it closed every dialogue, and `14/36` (`38.9%`) agreements were below at least one principal's walk-away.
 - **`A2` is not a competing arm:** It applies truthful, exact numeric translation without an LLM and without strategic behaviour, showing the headroom between today's LLM translation and the mechanism's ceiling.
