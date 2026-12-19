@@ -4,6 +4,16 @@ message: "If you use a2a-dispute-bench or its pre-registered evaluation harness 
 type: software
 version: "0.1.0"
 date-released: "2026-12-19"
+doi: "10.5281/zenodo.25416872"
+repository-code: "https://github.com/pieterjooste/a2a-dispute-bench"
+url: "https://zenodo.org/records/25416872"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25416872"
+    description: "Zenodo archival DOI for a2a-dispute-bench v0.1.0"
+  - type: doi
+    value: "10.5281/zenodo.25416871"
+    description: "Zenodo Concept DOI representing all versions of a2a-dispute-bench"
 license: Apache-2.0
 authors:
   - family-names: Jooste

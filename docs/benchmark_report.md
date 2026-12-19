@@ -2,6 +2,7 @@
 
 - **Author:** Pieter Jooste (research and engineering execution assisted by Claude Opus 5.5, Gemini Neon, and Gemini Carbon on Google Antigravity)
 - **Version:** Draft v2.3, 19 December 2026 (supersedes the 18 December draft; see §7 Errata)
+- **Archival DOI (`a2a-dispute-bench` `v0.1.0`):** `10.5281/zenodo.25416872` (Concept DOI [Digital Object Identifier]: `10.5281/zenodo.25416871`; https://zenodo.org/records/25416872)
 - **System under test (frozen, read-only):** `@agent-mediate/core@0.3.0` (npm) / `agent-mediate==0.3.0` (PyPI, Python Package Index), `RULES_VERSION = "1.5.0"`, `RULES_HASH = d3d37841145623dc215cbfff36e18916d92e0c8d0fb40c69d233a66cc105cff5`
 - **Immutable pre-registration (`prereg-v1`):**
   - `a2a-dispute-bench`: `5305f62c9f83cf2e4c005cf62eb3e92d077b08f7` (`docs/preregistration.md` SHA-256 `4e3d2eba95af6fcf42d8a15578590473bfea1e4056ac6b044adc07207a089bf5`; `scenarios/MANIFEST.sha256` SHA-256 `71eb6b8cf112004bef44a8650e1133d6392f51fd27c4b7611aa51aeef811f1b9`)
@@ -50,6 +51,7 @@ We also release **`a2a-dispute-bench` `v0.1.0`** (Apache-2.0 code / CC-BY-4.0 [C
 | **CC-BY-4.0** | Creative Commons Attribution 4.0 International data licence. |
 | **CI** | Confidence Interval (95% bootstrap interval unless stated otherwise). |
 | **CPU** | Central Processing Unit (denotes agents runnable without GPU/PyTorch/TensorFlow). |
+| **DOI** | Digital Object Identifier (Zenodo release archive). |
 | **Ed25519 / Ed25519Signature2026** | Edwards-curve Digital Signature Algorithm (cryptographic signature format used on Agent-Mediate mandates and outcomes). |
 | **EGTA** | Empirical Game-Theoretic Analysis (solving equilibrium strategy profiles from simulated payoff matrices). |
 | **ERC-8183** | Ethereum Request for Comments 8183 (milestone-based agent job and escrow standard). |

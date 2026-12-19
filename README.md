@@ -1,7 +1,10 @@
 # `a2a-dispute-bench`
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25416872.svg)](https://doi.org/10.5281/zenodo.25416872)
+
 Neutral, open benchmark suite, preference-mapping specification, exact discrete on-grid Pareto / Oracle-Nash scorer, artifact-derived pre-registration binding gates (`prereg-v1`), and arbiter-adapter harness for bilateral agent-to-agent (A2A) commercial dispute resolution.
 
+- **Archival Zenodo DOI (`v0.1.0`):** `10.5281/zenodo.25416872` (all versions / Concept DOI [Digital Object Identifier]: `10.5281/zenodo.25416871`)
 - **Harness & code licence:** Apache-2.0 (`LICENSE`)
 - **Scenario & dataset licence:** CC-BY-4.0 (Creative Commons Attribution 4.0, `DATA_LICENSE`)
 - **Pre-registration tag:** `prereg-v1` (`docs/preregistration.md`, locked prior to all Stage 1 and Stage 2 runs)
@@ -76,6 +79,7 @@ uv sync --extra dev
 | **AUC** | Area Under the Receiver Operating Characteristic Curve (`0.50` = chance, `1.00` = perfect). |
 | **CaSiNo** | Campsite Negotiation human bargaining corpus (NAACL 2021). |
 | **CI** | Confidence Interval (95% bootstrap). |
+| **DOI** | Digital Object Identifier (Zenodo release archive). |
 | **Ed25519** | Edwards-curve Digital Signature Algorithm (`Ed25519Signature2026`). |
 | **EGTA** | Empirical Game-Theoretic Analysis. |
 | **ERC-8183** | Ethereum Request for Comments 8183 (agent milestone escrow standard). |
