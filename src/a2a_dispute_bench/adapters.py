@@ -833,11 +833,18 @@ def evaluate_seed_leaderboard(
             for row in all_run_rows:
                 fh.write(json.dumps(row, sort_keys=True) + "\n")
 
+    resolved_scenarios = scenarios_path.resolve()
+    resolved_root = repo_root.resolve()
+    try:
+        scenarios_file = str(resolved_scenarios.relative_to(resolved_root))
+    except ValueError:
+        scenarios_file = str(scenarios_path)
+
     return {
         "schemaVersion": "a2a-dispute-bench/leaderboard/v1",
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "suite": "S-Dispute",
-        "scenariosFile": str(scenarios_path.relative_to(repo_root)),
+        "scenariosFile": scenarios_file,
         "preregProvenance": {
             "tag": "prereg-v1",
             "commit": prereg_info["commit_sha"],
