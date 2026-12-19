@@ -1,7 +1,7 @@
 # Pre-Registered External Benchmarking of Blind-Assisted Agent Mediation (`prereg-v1`) and the `a2a-dispute-bench` Commercial Dispute Suite
 
 - **Author:** Pieter Jooste (research and engineering execution assisted by Claude Opus 5.5, Gemini Neon and Gemini Carbon on Google Antigravity)
-- **Version:** Draft v2, 19 December 2026 (supersedes the 18 December draft; see §7 Errata)
+- **Version:** Draft v2.1, 19 December 2026 (supersedes the 18 December draft; see §7 Errata)
 - **System under test (frozen, read-only):** `@agent-mediate/core@0.3.0` (npm) / `agent-mediate==0.3.0` (PyPI), `RULES_VERSION = "1.5.0"`, `RULES_HASH = d3d37841145623dc215cbfff36e18916d92e0c8d0fb40c69d233a66cc105cff5`
 - **Immutable pre-registration (`prereg-v1`):**
   - `a2a-dispute-bench`: `5305f62c9f83cf2e4c005cf62eb3e92d077b08f7` (`docs/preregistration.md` SHA-256 `4e3d2eba95af6fcf42d8a15578590473bfea1e4056ac6b044adc07207a089bf5`; `scenarios/MANIFEST.sha256` SHA-256 `71eb6b8cf112004bef44a8650e1133d6392f51fd27c4b7611aa51aeef811f1b9`)
@@ -20,7 +20,7 @@ We pre-registered **five confirmatory hypotheses tested as six Holm-corrected co
 - **Supported — H2 (`p_Holm = 6.9e-6`):** on integrative CaSiNo profiles (`30` profiles, `773` dialogues), equilibrium Agent-Mediate reaches **`100.0%` vs `55.5%`** exact Pareto-optimal outcomes and **`39.85` vs `38.00`** joint points, with no walk-away violations. Algorithmic baselines also beat humans here: the validated single-text mediator (truthful voting) also reaches `100.0%` / `39.57`, and 200-step SAO reaches `72.3%` / `39.28`.
 - **Not supported — H1a / H1b (vs ANL at 500 steps):** with both sides shading at equilibrium, voluntary Agent-Mediate scores `0.710` vs `0.799` mean Nash ratio on synthetic 1–5 issue disputes (two-sided `p = 0.998`). Its **median** per-scenario difference is `+0.001` and it scores higher in `43` of `82` non-tied scenarios; the mean deficit comes from **`25.9%` deal loss** under mutual shading (Myerson–Satterthwaite). Full-range binding determination removes deal loss but forces below-walk-away awards in **`27.1%`** of runs (`0.696`, significantly *worse* than ANL, `p_Holm = 0.026`). With determination bounded at walk-aways (pre-registered sensitivity arm), Agent-Mediate is **statistically indistinguishable** from 500-step ANL (`0.736` vs `0.799`, 95% CI `[−0.167, +0.035]`, `p = 0.37`) with **`0.0%`** violations and `7.7` vs `438.7` messages. Against 20-step ANL (`0.728`, `37.7` messages), voluntary Agent-Mediate is slightly lower.
 - **Not supported — H3 (counterparty privacy):** a matched-twin attacker predicts from the Round-2 view whether a zone of agreement exists with **AUC `0.761`** (target `< 0.60`). An exploratory ablation (§2.4) locates the cause in a **range mismatch**: the stand-in reflects the shortfall 1:1, but shortfalls and real zone widths span different ranges. The `Math.max(0, …)` clamp alone is not the cause (`0.757` without it). Linearly rescaling the shortfall onto the zone-width range passes the matched-twin test (`0.552`) but still fails the pre-registered unpaired robustness check.
-- **Not supported — H4 (LLM tool-calling vs direct LLM chat on AgenticPay):** Gemini: `42.87` vs `45.67` (`p_Holm = 0.62`, tie). gpt-4.1-mini: `−0.31` vs `35.06` (`p_Holm = 6.0e-7`, worse): through Agent-Mediate it reached **no deals (0/36)**, while in direct chat it closed all 36 but **`14/36` were below a principal's walk-away**. The exact-translation ceiling (A2: truthful, non-LLM) scores **`94.95`**, which bounds what better translation could achieve. An undisclosed `max_tokens` asymmetry penalised Gemini's A3 arm. In an exploratory uncapped re-run (§3.3), Gemini via Agent-Mediate scored `62.49` vs `45.67` for direct chat (`+16.8`; task-cluster 95% CI `[−4.7, +40.2]`, not confirmatory).
+- **Not supported — H4 (LLM tool-calling vs direct LLM chat on AgenticPay):** Gemini: `42.87` vs `45.67` (`p_Holm = 0.62`, tie). gpt-4.1-mini: `−0.31` vs `35.06` (`p_Holm = 6.0e-7`, worse): through Agent-Mediate it reached **no deals (0/36)**, while in direct chat it closed all 36 but **`14/36` were below a principal's walk-away**. The exact-translation ceiling (A2: truthful, non-LLM) scores **`94.95`**, which bounds what better translation could achieve. Both A1 and A3 ran under AgenticPay's `2,048`-token per-call cap, which truncated `7/36` Gemini Round-1 declarations when front-loading full preference normalization into a single tool call (plus `5` host-sleep server timeouts). In an exploratory per-call uncapped ablation on A3 (§3.3), Gemini via Agent-Mediate scored `62.49` vs `45.67` for direct chat (`+16.8`; task-cluster 95% CI `[−4.7, +40.2]`, not confirmatory; A1 remained at its native `2,048`/call cap).
 
 We also release **`a2a-dispute-bench` `v0.1.0`** (Apache-2.0 code / CC-BY-4.0 data): `15` author-built seed scenarios for post-contract commercial disputes, an exact discrete scorer, and an adapter interface with a mandatory trust-model disclosure.
 
@@ -72,26 +72,28 @@ NegMAS (AGPL-3.0) and ANL (GPL-2.0+) code is isolated in `agent-mediate-anac-ben
 | ANL deployment eq. `B = 10` | No trusted party | Equilibrium | `0.5874` | `84.7%` | `0.0%` | `18.3` | `0.6845` |
 | Split-the-difference | Sees sealed offers | Truthful offers | `0.3308` | `51.8%` | `0.0%` | `2.0` | `0.5872` |
 
-*Notes.* IR violation rates are over all `100` `S-Syn` scenarios including `15` no-zone traps, where full-range determination forces an award in every run. The ANL deployment-game equilibrium is **non-monotonic in budget** (`B = 20` > `B = 100` on both suites); this reflects which strategy profile is selected in each budget's game, and is reported as found. `S-ANL` comparisons are exploratory and untested.
+*Notes.* IR violation rates are over all `100` `S-Syn` scenarios including `15` no-zone traps, where full-range determination forces an award in every run. The ANL deployment-game equilibrium is **non-monotonic in budget** (`B = 20` > `B = 100` on both suites): on `S-Syn`, the deployment equilibria are `(Boulware, Anchor)` at `B = 10` and `B = 20`, shifting to defensive `(Anchor, MirageV145)` at `B = 100`, before fine-grid pure-utility `(MiCRO, MiCRO)` dominates at `B = 500` (also `(MiCRO, MiCRO)` on `S-ANL` at `B = 500`). At `B = 500` on `S-Syn`, out-of-roster `ε`-regret against unfrozen NegMAS builtins (`{Linear, Conceder, NashSeeker}`) is `0.0000`; secondary top-single-finalist self-play (`Anchor`) achieves `0.6800` (`94.1%` deals, `979.2` messages) and the 8-agent round-robin mean is `0.3710` (`59.2%` deals). `S-ANL` comparisons are exploratory and untested.
 
 ### 2.3 H5 (descriptive): cost of strategic shading, and equilibrium diagnostics
 
-| Suite | Regime | ZOPA deal loss (95% CI) | IR viol. (all) | Selected equilibrium (claimant / respondent) | Out-of-grid ε-regret | Symmetric-eq. Nash ratio |
-|---|---|---|---:|---|---:|---:|
-| `S-Syn` | Voluntary | `25.9%` (`[16.5, 35.3]`) | `0.0%` | `m0.20 truthful` / `m0.35 truthful` | `0.0000` | `0.585` |
-| `S-Syn` | Determination, full-range | `0.0%` | `27.1%` | mixed, `m0.35` (hold / half-debluff / concentrated) | `0.0273` | `0.776` |
-| `S-Syn` | Determination, bounded | `23.5%` (`[15.3, 32.9]`) | `0.0%` | `m0.35 truthful hold` / same | `0.0001` | `0.736` |
-| `S-ANL` | Voluntary | `21.9%` (`[11.4, 33.6]`) | `0.0%` | mixed `m0.20`/`m0.35` truthful | `0.0000` | `0.760` |
-| `S-ANL` | Determination, full-range | `0.0%` | `3.3%` | `m0.35 truthful hold` / same | `0.0317` | `0.882` |
-| `S-ANL` | Determination, bounded | `10.0%` (`[0.0, 23.3]`) | `0.0%` | `m0.35 truthful hold` / same | `0.0002` | `0.872` |
-| `S-CaSiNo` | Voluntary | `0.0%` | `0.0%` | `m0.35 truthful` / same | `0.0000` | — |
-| `S-CaSiNo` | Determination (both) | `0.0%` | `0.0%` | `m0.35 truthful hold` / same | `0.0943` | — |
+| Suite | Regime | ZOPA deal loss (95% CI) | IR viol. (all) | Selected equilibrium (claimant / respondent) | Out-of-grid ε-regret | Symmetric-eq. Nash ratio | Replicator attractor |
+|---|---|---|---:|---|---:|---:|---:|
+| `S-Syn` | Voluntary | `25.9%` (`[16.5, 35.3]`) | `0.0%` | `m0.20 truthful` / `m0.35 truthful` | `0.0000` | `0.585` | `0.710` |
+| `S-Syn` | Determination, full-range | `0.0%` | `27.1%` | mixed, `m0.35` (hold / half-debluff / concentrated) | `0.0273` | `0.776` | `0.746` |
+| `S-Syn` | Determination, bounded | `23.5%` (`[15.3, 32.9]`) | `0.0%` | `m0.35 truthful hold` / same | `0.0001` | `0.736` | `0.736` |
+| `S-ANL` | Voluntary | `21.9%` (`[11.4, 33.6]`) | `0.0%` | mixed `m0.20`/`m0.35` truthful | `0.0000` | `0.760` | `0.860` |
+| `S-ANL` | Determination, full-range | `0.0%` | `3.3%` | `m0.35 truthful hold` / same | `0.0317` | `0.882` | `0.882` |
+| `S-ANL` | Determination, bounded | `10.0%` (`[0.0, 23.3]`) | `0.0%` | `m0.35 truthful hold` / same | `0.0002` | `0.872` | `0.872` |
+| `S-CaSiNo` | Voluntary | `0.0%` | `0.0%` | `m0.35 truthful` / same | `0.0000` | `0.986`* | `0.986`* |
+| `S-CaSiNo` | Determination (both) | `0.0%` | `0.0%` | `m0.35 truthful hold` / same | `0.0943` | `0.986`* | `0.986`* |
+
+*\*On `S-CaSiNo`, the ex-ante game is solved over all `36` dialogue-weighted profiles (`0.986` overall; `0.982` on the `30` integrative profiles).*
 
 **Disclosures.**
 1. **Equilibria sit at the edge of the strategy grid.** Almost every selected equilibrium uses the largest pre-registered shading level (`m = 0.35`). The out-of-grid ε-regret check (unilateral deviations including `liar(0.5)`) is ≈0 in voluntary mode, but non-trivial in determination mode (`0.027`–`0.094`), so H5 deal-loss estimates may be lower bounds. Future grids should extend to `m ≥ 0.5`.
 2. **Equilibrium selection.** Per the prereg's conservative tie-break, Agent-Mediate is evaluated at its *lowest* found equilibrium. On `S-ANL` voluntary, found equilibria range `0.746`–`0.864`; we report `0.746`.
 3. **Deviation robustness (exploratory).** Against honest play, `anchor` and `staller` deviations gain nothing (`0.000`); walk-away shading gains up to `+0.069` (`liar 0.35`); uninformed weight misreporting loses (`−0.084`); informed weight misreporting (requiring knowledge of the counterparty) gains `+0.040`.
-4. **Unexplained observation.** On integrative CaSiNo, AM-Eq-Voluntary's Nash ratio (`0.982`) exceeds AM-Honest's (`0.9575`). We report it without a confirmed explanation.
+4. **Symmetric shading vs secret-split dispersion on wide-ZOPA domains.** On integrative CaSiNo, AM-Eq-Voluntary achieves a slightly higher Nash ratio than AM-Honest (`0.9820` vs `0.9575`) despite slightly lower joint points (`39.85` vs `40.13`). `Oracle-Nash` evaluates the symmetric 50-50 (`α = 0.5`) Nash product with respect to `r_true = 5/36`, whereas Agent-Mediate draws secret asymmetric bargaining weights `split = α_k ≠ 0.5` across `K = 5` secrets. When `r_decl = 5/36` (`AM-Honest`), the wide declared zone lets asymmetric `α_k` shift a shared middle-priority item by one discrete unit on some secrets; symmetric `m = 0.35` shading narrows the declared zone around the midpoint, pinning `α_k` closer to the 50-50 split (the same effect accounts for `0.9019` vs `0.8881` on wide-ZOPA `S-Dispute` scenarios in §4).
 
 **CaSiNo context for H2 (integrative, `773` dialogues):**
 
@@ -173,29 +175,29 @@ The 36 pairs are 12 tasks × 3 temperature-0 repetitions, so the task-cluster bo
 
 **A2 is not a competing arm.** It applies truthful, exact numeric translation without an LLM and without strategic behaviour. It shows the headroom between today's LLM translation and the mechanism's ceiling.
 
-### 3.2 Undisclosed harness differences (disclosed here; see `DEVIATIONS.md`)
+### 3.2 Failure-mode and harness diagnostics (see `DEVIATIONS.md`)
 
-1. **`max_tokens` asymmetry.** A1 chat calls were uncapped (`max_tokens = None`, AgenticPay default path); A3 tool calls were capped at `max_tokens = 2048`. The cap caused `7` of the `12` Gemini A3 failures (`finish_reason = 'length'` during Round-1 reasoning). This was not pre-registered and was not logged before the run.
-2. **Host-sleep timeouts.** `5` Gemini A3 disputes expired under the unchanged server's 120 s round timeout while the host laptop slept or queued requests. These are harness failures, not model failures. Per `prereg-v1`, they are left in the primary analysis and penalised.
+1. **`max_tokens = 2048` per-call cap under front-loaded Round-1 normalization.** Both A1 and A3 ran with `temperature = 0.0` and `max_tokens = 2048` per LLM call (in A1, unmodified AgenticPay `BuyerAgent.respond()` and `SellerAgent.respond()` explicitly pass `temperature=0.0, max_tokens=2048`). In A1, reasoning is spread across `~13.8` incremental single-offer chat calls (`mean = 1,218` completion tokens/call, with raw-text fallback if `<message>` truncates). In A3, Round 1 packs weight normalization (`sum = 1.0`), discrete grid walk-away selection, and an opening offer into a single `tool_choice`-required call, causing `7` of `12` Gemini A3 failures (`finish_reason = 'length'` before emitting `tool_calls`).
+2. **Host-sleep timeouts.** `5` Gemini A3 disputes expired under the unchanged server's 120 s round timeout while the host laptop slept or queued requests (`wall_clock_sec` `736–1,380` s). These are harness failures, not model failures. Per `prereg-v1`, all `12` rows are left in the primary analysis and penalised.
 
 **Post hoc, conditional on completion (not pre-registered; survivorship-biased):** on the `24/36` Gemini A3 disputes that completed without a tool or timeout failure, A3 averaged `64.39` vs `47.27` for A1 on the same task × rep pairs. Because completion is itself an outcome of the arm, this comparison does not estimate a causal effect.
 
-### 3.3 Exploratory re-run: A3′ (Gemini, no `max_tokens` cap)
+### 3.3 Exploratory ablation: A3′ (Gemini, per-call `max_tokens` uncapped on A3)
 
-**Not pre-registered, not part of the Holm family; the confirmatory H4 result above stands.** A3′ repeats Gemini A3 with the only change being uncapped tool calls (matching A1), and the host kept awake. It is paired against the existing confirmatory A1 rows. 36 trials, `\$5.01` (plus a `\$0.39` cost pilot whose rows were lost to a harness write issue; see `DEVIATIONS.md`).
+**Not pre-registered, not part of the Holm family; the confirmatory H4 result above stands.** A3′ tests whether Gemini's Round-1 failures were driven by the `2,048`-token per-call ceiling by re-running Gemini A3 with `max_tokens = None` and the host kept awake (`caffeinate -i`), paired against the existing confirmatory A1 rows (`max_tokens = 2048` per call in unmodified AgenticPay; `35/35` completed A3′ HTTP disputes verified `Ed25519Signature2026` + `RULES_HASH`). Note the per-call asymmetry in A3′'s favour (`A3′` uncapped per call vs `A1` `2,048`/call, though `A3′` still consumes `43.4%` fewer total tokens across a dispute). 36 trials, `\$5.01` (plus a `\$0.39` cost pilot whose rows were lost to a harness write issue; see `DEVIATIONS.md`).
 
 | Arm (`gemini-3.8-flash`) | Trust model | `GlobalScore` | Feasible deal % | IR viol. % | Unparseable / timeout | Msgs | Tokens (reasoning) | USD |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| A1 direct chat (confirmatory) | No trusted party | `45.67` | `88.9%` | `0.0%` | `0/36` | `13.8` | `106,934` (`14,169`) | `\$0.1353` |
-| A3 tools, `max_tokens = 2048` (confirmatory) | Operator sees sealed private inputs | `42.87` | `58.3%` | `0.0%` | `12/36` | `7.7` | `47,361` (`17,144`) | `\$0.0882` |
-| **A3′ tools, uncapped (exploratory)** | Operator sees sealed private inputs | **`62.49`** | `80.6%` | `0.0%` | `1/36` | `9.7` | `60,487` (`30,799`) | `\$0.1393` |
+| A1 direct chat, `max_tokens = 2048`/turn (confirmatory) | No trusted party | `45.67` | `88.9%` | `0.0%` | `0/36` | `13.8` | `106,934` (`14,169`) | `\$0.1353` |
+| A3 tools, `max_tokens = 2048`/turn (confirmatory) | Operator sees sealed private inputs | `42.87` | `58.3%` | `0.0%` | `12/36` | `7.7` | `47,361` (`17,144`) | `\$0.0882` |
+| **A3′ tools, uncapped/turn (exploratory)** | Operator sees sealed private inputs | **`62.49`** | `80.6%` | `0.0%` | `1/36` | `9.7` | `60,487` (`30,799`) | `\$0.1393` |
 
 | Exploratory comparison | Mean Δ | 95% CI (pair bootstrap) | 95% CI (task-cluster bootstrap) | Tasks with A3′ > A1 | Wilcoxon `p` (two-sided, unadjusted) |
 |---|---:|---|---|---:|---:|
 | A3′ − A1 | `+16.82` | `[+0.56, +32.53]` | `[−4.65, +40.24]` | `9/12` | `0.077` |
-| A3′ − A3 (effect of removing the cap) | `+19.61` | `[+1.19, +37.15]` | — | — | `0.046` |
+| A3′ − A3 (effect of uncapping A3 + awake host) | `+19.61` | `[+1.19, +37.15]` | — | — | `0.046` |
 
-**Reading.** Removing the cap eliminated the `finish_reason = 'length'` failures and lifted Gemini's mediated score from a tie to `+16.8` points over direct chat, with `0.0%` walk-away violations and `43%` fewer tokens at about the same cost. The pair bootstrap excludes zero, but the more conservative task-cluster interval and the Wilcoxon test do not. This is a suggestive, exploratory result: the confirmatory tie was substantially driven by the harness asymmetry, and a new pre-registered test is needed before claiming that mediated tool-calling beats direct chat. The one remaining failure was a server round timeout (`INVALID_STATE` after the 120 s round expired) during Round 1. gpt-4.1-mini was not re-run: its A3 failures were stalls, not truncations.
+**Reading.** Uncapping per-call `max_tokens` on A3 (with the host kept awake) eliminated all `finish_reason = 'length'` failures and lifted Gemini's mediated score from `42.87` to `62.49` (`+16.8` over confirmatory A1, `0.0%` walk-away violations, `43.4%` fewer total tokens at `+3.0%` USD). The pair bootstrap excludes zero, but the more conservative task-cluster interval and the Wilcoxon test do not, and A1 was not re-run uncapped. This is a suggestive, exploratory result: front-loading full preference normalization into one `2,048`-token Round-1 call was the primary failure driver for Gemini, and a new pre-registered test (ideally pairing uncapped `max_tokens` across both arms or testing a client-side valuation helper) is needed before claiming that mediated tool-calling beats direct chat. The one remaining failure was a server round timeout (`INVALID_STATE` after 3 Round-1 LLM calls took `163.8` s against the 120 s round limit). gpt-4.1-mini was not re-run: its A3 failures were stalls, not truncations.
 
 ---
 
@@ -205,13 +207,13 @@ On `15` author-built seed scenarios (`12` with a zone of agreement, `3` no-zone 
 
 | Adapter | Trust model | Behaviour | ZOPA Nash ratio (95% CI) | ZOPA deal % | Pareto-opt (ZOPA) | IR viol. | Trap false deals | Ed25519-verified |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| Oracle-Nash (reference ceiling) | Omniscient | — | `1.0000` | `100%` | `100%` | `0%` | `0%` | — |
+| Oracle-Nash (reference ceiling) | Omniscient | — | `1.0000` (`[1.000, 1.000]`) | `100%` | `100%` | `0%` | `0%` | — |
 | Agent-Mediate core | Operator sees sealed private inputs | Truthful | `0.8881` (`[0.793, 0.965]`) | `100%` | `75%` | `0%` | `0%` | — |
-| Agent-Mediate HTTP | Operator sees sealed private inputs | Truthful | `0.8811` | `100%` | `75%` | `0%` | `0%` | `15/15` |
-| Agent-Mediate core, symmetric shading `m = 0.20` | Operator sees sealed private inputs | Shaded | `0.9019` | `100%` | `75%` | `0%` | `0%` | — |
-| Agent-Mediate core, bounded determination | Operator sees sealed private inputs | Truthful | `0.9019` | `100%` | `75%` | `0%` | `0%` | — |
-| Split-the-difference | Sees sealed offers | Truthful offers | `0.3389` | `58.3%` | `25%` | `0%` | `0%` | — |
-| Split-the-difference, shading `0.20` | Sees sealed offers | Shaded | `0.2639` | `33.3%` | `25%` | `0%` | `0%` | — |
+| Agent-Mediate HTTP | Operator sees sealed private inputs | Truthful | `0.8811` (`[0.762, 0.974]`) | `100%` | `75%` | `0%` | `0%` | `15/15` |
+| Agent-Mediate core, symmetric shading `m = 0.20` | Operator sees sealed private inputs | Shaded (`m = 0.20`) | `0.9019` (`[0.802, 0.987]`) | `100%` | `75%` | `0%` | `0%` | — |
+| Agent-Mediate core, shaded `m = 0.20` + bounded determination | Operator sees sealed private inputs | Shaded (`m = 0.20`, half-debluff) | `0.9019` (`[0.802, 0.987]`) | `100%` | `75%` | `0%` | `0%` | — |
+| Split-the-difference | Sees sealed offers | Truthful offers | `0.3389` (`[0.127, 0.575]`) | `58.3%` | `25%` | `0%` | `0%` | — |
+| Split-the-difference, shading `0.20` | Sees sealed offers | Shaded (`0.20`) | `0.2639` (`[0.028, 0.514]`) | `33.3%` | `25%` | `0%` | `0%` | — |
 
 **Caveats.** The scenarios were written by the Agent-Mediate author and are scored on the Nash objective Agent-Mediate optimizes; `n = 15`; the only non-reference baseline is split-the-difference; Agent-Mediate entries are author-submitted reference entries, not equilibrium play. The suite is a starting point for third-party adapters, not evidence of superiority.
 
@@ -223,7 +225,7 @@ On `15` author-built seed scenarios (`12` with a zone of agreement, `3` no-zone 
 2. **Myerson–Satterthwaite.** No budget-balanced bilateral mechanism guarantees ex-post efficiency, voluntary individual rationality and truthful incentives together; H1a/H5 measure that cost for Agent-Mediate's voluntary mode.
 3. **Strategy-space truncation.** Equilibria at the edge of the shading grid (§2.3).
 4. **Domain scope.** Monotone linear-additive numeric issues (1–5 issues), two parties. Categorical, non-monotone and multi-party disputes are out of scope.
-5. **Stage 2 scale.** 12 tasks, two models, temperature 0, one prompt version; the `max_tokens` asymmetry and host-sleep timeouts (§3.2).
+5. **Stage 2 scale.** 12 tasks, two models, temperature 0, one prompt version; per-call `max_tokens = 2048` front-loading sensitivity on Round 1 and 5 host-sleep timeouts (§3.2).
 6. **Seed suite** is author-built and small (§4).
 
 ## 6. Engineering hypotheses for post-benchmark releases (untested)
